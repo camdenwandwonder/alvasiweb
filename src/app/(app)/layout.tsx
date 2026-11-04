@@ -7,6 +7,7 @@ import type { SidebarNavItem } from "@/components/app-sidebar";
 import { RecipientBar } from "@/components/recipient-bar";
 import { getOrderRecipient } from "@/lib/shop/recipient";
 import { displayFor, readOrderingSettings } from "@/lib/ordering";
+import { rolVoor } from "@/handleiding/rol";
 
 export const dynamic = "force-dynamic";
 
@@ -84,6 +85,7 @@ export default async function AppLayout({
   if (can(user, "settings.manage"))
     items.push({ href: "/settings", label: "Instellingen", icon: "settings", group: manage });
   items.push({ href: "/profile", label: "Mijn profiel", icon: "profile", group: "Account" });
+  items.push({ href: "/handleiding", label: "Handleiding", icon: "help", group: "Account" });
 
   return (
     <CartProvider
@@ -106,6 +108,8 @@ export default async function AppLayout({
         userEmail={user.email ?? ""}
         accountHref="/profile"
         showCart={canOrder}
+        helpRol={rolVoor(user)}
+        helpBasePath="/handleiding"
       >
         {recipient ? <RecipientBar name={recipient.name} roleName={recipient.roleName} /> : null}
         {children}

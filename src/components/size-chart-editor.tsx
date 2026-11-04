@@ -83,7 +83,7 @@ export function SizeChartEditor({
         <span className="flex items-center gap-2 text-muted-foreground">
           <Ruler className="h-4 w-4" /> {emptyText ?? "Nog geen maattabel."}
         </span>
-        <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+        <Button size="sm" variant="outline" onClick={() => setOpen(true)} data-help-id="maattabel-maken">
           <Plus className="h-3.5 w-3.5" /> Maattabel maken
         </Button>
       </div>
@@ -188,7 +188,7 @@ export function SizeChartEditor({
         />
       </div>
       <div className="flex gap-2">
-        <Button size="sm" onClick={save} disabled={pending}>
+        <Button size="sm" onClick={save} disabled={pending} data-help-id="maattabel-opslaan">
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           Opslaan
         </Button>

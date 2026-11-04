@@ -1,28 +1,7 @@
-import Link from "next/link";
-import { Building2, ClipboardList, Clock } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import {
-  PageHeader,
-  StatCard,
-  EmptyState,
-  StatusBadge,
-} from "@/components/primitives";
-import { formatDate, ORDER_STATUS } from "@/lib/format";
-import { NotificationsFeed } from "./notifications-feed";
+import { AdminOverviewView, type OverviewNotif, type OverviewOrder } from "./overview-view";
 
 export const dynamic = "force-dynamic";
-
-type OrderRow = {
-  id: string;
-  status: string;
-  created_at: string;
-  company: { name: string } | null;
-  items: {
-    quantity: number;
-    product_name: string;
-    variant_label: string | null;
-  }[];
-};
 
 export default async function AdminOverview() {
   const supabase = await createClient();
@@ -45,80 +24,11 @@ export default async function AdminOverview() {
         .limit(20),
     ]);
 
-  const orderRows = (orders ?? []) as unknown as OrderRow[];
-  const pending = orderRows.filter(
-    (o) => o.status === "pending_approval",
-  ).length;
-
   return (
-    <div>
-      <PageHeader
-        title="Overzicht"
-        description="Activiteit van al je klantbedrijven."
-      />
-
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Bedrijven"
-          value={companyCount ?? 0}
-          icon={Building2}
-          accent
-          hint="Actieve klanten"
-        />
-        <StatCard
-          label="Recente bestellingen"
-          value={orderRows.length}
-          icon={ClipboardList}
-        />
-        <StatCard label="Wacht op goedkeuring" value={pending} icon={Clock} />
-      </div>
-
-      <div className="grid gap-8 lg:grid-cols-2">
-        <NotificationsFeed initial={notifs ?? []} />
-
-        <div>
-          <h2 className="mb-3 text-lg font-semibold">Recente bestellingen</h2>
-          {orderRows.length === 0 ? (
-            <EmptyState icon={ClipboardList} title="Nog geen bestellingen" />
-          ) : (
-            <ul className="space-y-2">
-              {orderRows.map((o) => {
-                const status = ORDER_STATUS[o.status] ?? {
-                  label: o.status,
-                  tone: "neutral" as const,
-                };
-                const totalQty = o.items.reduce((s, i) => s + i.quantity, 0);
-                return (
-                  <li key={o.id} className="rounded-xl border bg-card p-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="font-medium">
-                        {o.company?.name ?? "Onbekend bedrijf"}
-                      </p>
-                      <StatusBadge tone={status.tone}>
-                        {status.label}
-                      </StatusBadge>
-                    </div>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {totalQty} artikel{totalQty === 1 ? "" : "en"} ·{" "}
-                      {o.items
-                        .map(
-                          (i) =>
-                            `${i.product_name}${
-                              i.variant_label ? ` (${i.variant_label})` : ""
-                            } ×${i.quantity}`,
-                        )
-                        .join(", ")}
-                    </p>
-                    <time className="mt-1 block text-xs text-muted-foreground">
-                      {formatDate(o.created_at)}
-                    </time>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </div>
-    </div>
+    <AdminOverviewView
+      companyCount={companyCount ?? 0}
+      orders={(orders ?? []) as unknown as OverviewOrder[]}
+      notifs={(notifs ?? []) as OverviewNotif[]}
+    />
   );
 }

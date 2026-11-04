@@ -59,6 +59,7 @@ export function CompanyDetailsBlock({ company }: { company: CompanyGeneral }) {
 
   return (
     <SettingsBlock
+      helpId="algemeen-gegevens"
       title="Bedrijfsgegevens"
       description="De naam van je portaal en wie Alvasi kan benaderen bij vragen over bestellingen."
     >
@@ -251,6 +252,7 @@ export function OrderPrefsBlock({ companyId, prefs }: { companyId: string; prefs
 
   return (
     <SettingsBlock
+      helpId="algemeen-bestelvoorkeuren"
       title="Bestelvoorkeuren"
       description="Extra gegevens bij elke bestelling, bijvoorbeeld voor jullie administratie. Ze staan op de bestelling, de pakbon en in de export."
     >

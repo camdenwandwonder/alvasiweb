@@ -47,13 +47,18 @@ const PAYMENT: Record<PaymentMode, { label: string; text: string; icon: typeof W
 export function BestelregelsBar({
   data,
   canEdit,
+  defaultOpen = false,
+  defaultPricesOpen = false,
 }: {
   data: PersoneelData;
   canEdit: boolean;
+  /** Open the dialogs right away (used by the manual's capture mode). */
+  defaultOpen?: boolean;
+  defaultPricesOpen?: boolean;
 }) {
   const s = data.settings;
-  const [open, setOpen] = useState(false);
-  const [pricesOpen, setPricesOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
+  const [pricesOpen, setPricesOpen] = useState(defaultPricesOpen);
 
   const parts = [PAYMENT[s.payment].label];
   if (s.payment === "credits") parts.push(`1 credit = ${formatPrice(s.creditRate)}`);
@@ -65,7 +70,7 @@ export function BestelregelsBar({
   );
 
   return (
-    <div className="mb-6 flex flex-col gap-3 rounded-xl border bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <div data-help-id="personeel-bestelregels" className="mb-6 flex flex-col gap-3 rounded-xl border bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--brand)]/10 text-[var(--brand)]">
           <Settings2 className="h-4 w-4" />
@@ -78,11 +83,11 @@ export function BestelregelsBar({
       {canEdit ? (
         <div className="flex gap-2">
           {s.payment === "credits" ? (
-            <Button variant="outline" size="sm" onClick={() => setPricesOpen(true)}>
+            <Button variant="outline" size="sm" data-help-id="personeel-creditprijzen" onClick={() => setPricesOpen(true)}>
               <Coins className="h-4 w-4" /> Creditprijzen
             </Button>
           ) : null}
-          <Button size="sm" onClick={() => setOpen(true)}>
+          <Button size="sm" data-help-id="personeel-bestelregels-wijzigen" onClick={() => setOpen(true)}>
             Wijzigen
           </Button>
         </div>
@@ -215,7 +220,7 @@ function OrderingDialog({ data, onClose }: { data: PersoneelData; onClose: () =>
           </DialogDescription>
         </DialogHeader>
 
-        <section className="space-y-3">
+        <section className="space-y-3" data-help-id="bestelregels-betaling">
           <h3 className="text-sm font-semibold">1. Hoe betalen medewerkers?</h3>
           <div className="grid gap-2 sm:grid-cols-3">
             {(Object.keys(PAYMENT) as PaymentMode[]).map((m) => {
@@ -240,7 +245,7 @@ function OrderingDialog({ data, onClose }: { data: PersoneelData; onClose: () =>
         </section>
 
         {payment === "credits" ? (
-          <section className="space-y-3 border-t pt-4">
+          <section className="space-y-3 border-t pt-4" data-help-id="bestelregels-koers">
             <h3 className="text-sm font-semibold">2. Wat is één credit waard?</h3>
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span>1 credit =</span>
@@ -298,7 +303,7 @@ function OrderingDialog({ data, onClose }: { data: PersoneelData; onClose: () =>
           </section>
         ) : null}
 
-        <section className="space-y-3 border-t pt-4">
+        <section className="space-y-3 border-t pt-4" data-help-id="bestelregels-maxima">
           <h3 className="text-sm font-semibold">
             {payment === "credits" ? "3" : "2"}. Maximaal aantal per product
           </h3>
@@ -342,7 +347,7 @@ function OrderingDialog({ data, onClose }: { data: PersoneelData; onClose: () =>
                 </div>
               </div>
               {payment === "none" ? (
-                <label className="flex items-start gap-3">
+                <label className="flex items-start gap-3" data-help-id="bestelregels-prijzen-tonen">
                   <input
                     type="checkbox"
                     checked={showPrice}
@@ -366,7 +371,7 @@ function OrderingDialog({ data, onClose }: { data: PersoneelData; onClose: () =>
           ) : null}
         </section>
 
-        <section className="space-y-2 border-t pt-4">
+        <section className="space-y-2 border-t pt-4" data-help-id="bestelregels-drempel">
           <h3 className="text-sm font-semibold">Goedkeuring</h3>
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span>Bestellingen boven</span>
@@ -405,7 +410,7 @@ function OrderingDialog({ data, onClose }: { data: PersoneelData; onClose: () =>
           <Button variant="outline" onClick={onClose}>
             Annuleren
           </Button>
-          <Button onClick={save} disabled={pending || (payment === "credits" && !rateOk)}>
+          <Button data-help-id="bestelregels-opslaan" onClick={save} disabled={pending || (payment === "credits" && !rateOk)}>
             {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Opslaan
           </Button>

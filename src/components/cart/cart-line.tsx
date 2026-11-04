@@ -50,6 +50,7 @@ export function CartLine({
             <p className="truncate text-sm font-medium">{item.name}</p>
             {full && check && check.options.length > 1 ? (
               <select
+                data-help-id="afronden-regel-maat"
                 value={item.variantId ?? ""}
                 aria-label={`Uitvoering ${item.name}`}
                 onChange={(e) => {
@@ -80,7 +81,7 @@ export function CartLine({
         </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <div className="flex items-center rounded-lg border">
+          <div data-help-id="wagen-regel-aantal" className="flex items-center rounded-lg border">
             <button
               type="button"
               aria-label={`Eén minder ${name}`}
@@ -105,6 +106,7 @@ export function CartLine({
           </div>
           <button
             type="button"
+            data-help-id="wagen-regel-verwijderen"
             onClick={remove}
             aria-label={`Verwijder ${name}`}
             className="text-sm text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
@@ -114,6 +116,7 @@ export function CartLine({
           {full ? (
             <button
               type="button"
+              data-help-id="afronden-later"
               onClick={() => {
                 cart.saveForLater(item.productId, item.variantId);
                 toast(`${item.name} bewaard voor later`);

@@ -53,6 +53,7 @@ export function BrandingEditor({
       }}
     >
       <SettingsBlock
+        helpId="huisstijl-logo"
         title="Logo"
         description={
           <>
@@ -139,6 +140,7 @@ export function BrandingEditor({
       </SettingsBlock>
 
       <SettingsBlock
+        helpId="huisstijl-kleuren"
         title="Kleuren"
         description="De hoofdkleur gebruikt het portaal voor knoppen, het actieve menu-item en labels. Er staat altijd witte tekst op, dus die moet goed leesbaar zijn."
       >
@@ -158,6 +160,7 @@ export function BrandingEditor({
       </SettingsBlock>
 
       <SettingsBlock
+        helpId="huisstijl-voorbeeld"
         title="Voorbeeld"
         description="Zo ziet je portaal eruit met deze kleuren. Pas na opslaan wordt het echt."
       >
@@ -165,7 +168,7 @@ export function BrandingEditor({
       </SettingsBlock>
 
       <div className="flex flex-wrap items-center gap-3 lg:pl-[292px]">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" data-help-id="huisstijl-opslaan" disabled={pending}>
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           Huisstijl opslaan
         </Button>

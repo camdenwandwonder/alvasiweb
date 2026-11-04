@@ -40,11 +40,22 @@ const EMPTY: AddressInput = {
   is_default: false,
 };
 
-export function AddressesManager({ companyId, addresses }: { companyId: string; addresses: CompanyAddress[] }) {
+export function AddressesManager({
+  companyId,
+  addresses,
+  openNewOnMount = false,
+}: {
+  companyId: string;
+  addresses: CompanyAddress[];
+  /** Start with the "Adres toevoegen" dialog open (manual capture mode). */
+  openNewOnMount?: boolean;
+}) {
   const router = useRouter();
   const active = addresses.filter((a) => !a.archived_at).sort((a, b) => Number(b.is_default) - Number(a.is_default) || a.sort_order - b.sort_order);
   const archived = addresses.filter((a) => a.archived_at);
-  const [editing, setEditing] = useState<AddressInput | null>(null);
+  const [editing, setEditing] = useState<AddressInput | null>(
+    openNewOnMount ? { ...EMPTY, is_default: active.length === 0 } : null,
+  );
   const [archiving, setArchiving] = useState<{ address: CompanyAddress; openOrders: number } | null>(null);
   const [showArchived, setShowArchived] = useState(false);
   const [pending, start] = useTransition();
@@ -74,7 +85,7 @@ export function AddressesManager({ companyId, addresses }: { companyId: string; 
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <Button onClick={() => setEditing({ ...EMPTY, is_default: active.length === 0 })}>
+        <Button data-help-id="adres-toevoegen" onClick={() => setEditing({ ...EMPTY, is_default: active.length === 0 })}>
           <Plus className="h-4 w-4" /> Adres toevoegen
         </Button>
       </div>
@@ -221,7 +232,7 @@ function AddressCard({
   onArchive: () => void;
 }) {
   return (
-    <li className={cn("flex flex-col rounded-xl border bg-card p-4", a.is_default && "border-[var(--brand)]/40")}>
+    <li data-help-id="adres-kaart" className={cn("flex flex-col rounded-xl border bg-card p-4", a.is_default && "border-[var(--brand)]/40")}>
       <div className="flex items-start justify-between gap-2">
         <p className="font-medium">{a.label}</p>
         {a.is_default ? (
@@ -260,7 +271,7 @@ function AddressCard({
             <Button size="sm" variant="ghost" onClick={onDefault} disabled={pending}>
               <Star className="h-3.5 w-3.5" /> Maak standaard
             </Button>
-            <Button size="sm" variant="ghost" onClick={onArchive} disabled={pending}>
+            <Button size="sm" variant="ghost" data-help-id="adres-archiveren" onClick={onArchive} disabled={pending}>
               <Archive className="h-3.5 w-3.5" /> Archiveren
             </Button>
           </>
@@ -334,7 +345,7 @@ function AddressDialog({
             <Field label="Huisnummer" htmlFor="adr-nr">
               <Input id="adr-nr" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="12a" />
             </Field>
-            <Button type="button" variant="outline" onClick={lookup} disabled={looking} className="h-11">
+            <Button type="button" variant="outline" data-help-id="adres-postcode-zoek" onClick={lookup} disabled={looking} className="h-11">
               {looking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
               Zoek
             </Button>

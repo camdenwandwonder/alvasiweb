@@ -233,6 +233,7 @@ export function ShopView({
           />
           {sizeOptions.length ? (
             <SelectChip
+              helpId="winkel-filter-maat"
               icon={Ruler}
               value={size}
               onChange={setSize}
@@ -245,6 +246,7 @@ export function ShopView({
             />
           ) : null}
           <SelectChip
+            helpId="winkel-sorteer"
             value={sort}
             onChange={(v) => setSort(v as Sort)}
             label={
@@ -267,7 +269,7 @@ export function ShopView({
                 : []),
             ]}
           />
-          <div className="ml-auto flex rounded-lg border p-0.5" role="group" aria-label="Weergave">
+          <div data-help-id="winkel-weergave" className="ml-auto flex rounded-lg border p-0.5" role="group" aria-label="Weergave">
             {(
               [
                 { v: "raster", icon: LayoutGrid, label: "Raster" },
@@ -298,7 +300,7 @@ export function ShopView({
             ))}
           </div>
         </div>
-        <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
+        <div data-help-id="winkel-filter-categorie" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
           <Chip active={!category} onClick={() => setCategory("")}>
             Alles <span className="opacity-60">{counts.all}</span>
           </Chip>
@@ -332,12 +334,12 @@ export function ShopView({
             />
           ) : null}
           {recommended.length ? (
-            <Shelf title={forName ? `Aanbevolen voor de functie van ${forName}` : "Aanbevolen voor jouw functie"}>
+            <Shelf helpId="winkel-aanbevolen" title={forName ? `Aanbevolen voor de functie van ${forName}` : "Aanbevolen voor jouw functie"}>
               {recommended.map((p) => card(p, "shelf"))}
             </Shelf>
           ) : null}
           {reorder.length && canOrder ? (
-            <Shelf title={forName ? `Eerder besteld door ${forName}` : "Eerder besteld"}>
+            <Shelf helpId="winkel-eerder-besteld" title={forName ? `Eerder besteld door ${forName}` : "Eerder besteld"}>
               {reorder.map((p) => card(p, "reorder"))}
             </Shelf>
           ) : null}
@@ -391,7 +393,7 @@ export function ShopView({
           ))}
         </ul>
       ) : (
-        <div className="grid grid-cols-2 gap-3 @2xl:grid-cols-3 @4xl:grid-cols-4 @6xl:grid-cols-5 sm:gap-4">
+        <div data-help-id="winkel-raster" className="grid grid-cols-2 gap-3 @2xl:grid-cols-3 @4xl:grid-cols-4 @6xl:grid-cols-5 sm:gap-4">
           {shown.slice(0, limit).map((p) => card(p))}
         </div>
       )}
@@ -454,6 +456,7 @@ function SelectChip({
   options,
   icon: Icon,
   active,
+  helpId,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -461,9 +464,11 @@ function SelectChip({
   options: { value: string; label: string }[];
   icon?: typeof Ruler;
   active?: boolean;
+  helpId?: string;
 }) {
   return (
     <label
+      data-help-id={helpId}
       className={cn(
         "relative inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm transition hover:bg-muted",
         active && "border-[var(--brand)] bg-[var(--brand)]/5 font-medium",
@@ -516,6 +521,7 @@ function SearchBox({
     >
       <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
+        data-help-id="winkel-zoek"
         value={term}
         onChange={(e) => setTerm(e.target.value)}
         onFocus={() => setFocus(true)}
@@ -565,9 +571,19 @@ function SearchBox({
   );
 }
 
-function Shelf({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
+function Shelf({
+  title,
+  children,
+  action,
+  helpId,
+}: {
+  title: string;
+  children: React.ReactNode;
+  action?: React.ReactNode;
+  helpId?: string;
+}) {
   return (
-    <section className="mb-7">
+    <section className="mb-7" data-help-id={helpId}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold">{title}</h2>
         {action}
@@ -613,6 +629,7 @@ function KitShelf({
 
   return (
     <section
+      data-help-id="winkel-starterspakket"
       className={cn(
         "mb-7 rounded-2xl border p-4",
         welcome && !forName ? "border-[var(--brand)]/30 bg-[var(--brand)]/5" : "bg-card",

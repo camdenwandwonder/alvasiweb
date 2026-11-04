@@ -156,7 +156,7 @@ export function OrdersTable({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="-mb-px flex gap-1 overflow-x-auto" role="tablist">
+        <div className="-mb-px flex gap-1 overflow-x-auto" role="tablist" data-help-id="bestellingen-tabs-status">
           {STATUS_TABS.map((t) => {
             const n = t.statuses.length ? t.statuses.reduce((s, k) => s + (counts[k] ?? 0), 0) : total;
             if (t.key !== "alles" && !n && activeTab !== t.key) return null;
@@ -248,6 +248,7 @@ export function OrdersTable({
                   return (
                     <tr
                       key={o.id}
+                      data-help-id="bestellingen-rij"
                       onClick={() => onOpen(o.id)}
                       className={cn(
                         "cursor-pointer align-top transition hover:bg-muted/40",
@@ -424,7 +425,7 @@ function BulkBar({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--brand)]/30 bg-[var(--brand)]/5 px-3 py-2 text-sm">
+    <div data-help-id="bestellingen-selectie-balk" className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--brand)]/30 bg-[var(--brand)]/5 px-3 py-2 text-sm">
       <span className="font-medium">{rows.length} geselecteerd</span>
       <span className="mx-1 h-5 w-px bg-border" />
       {canApprove && waiting.length ? (

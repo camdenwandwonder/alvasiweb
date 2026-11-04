@@ -31,7 +31,7 @@ export function OrderSummary({ data, go }: { data: OverviewData; go: Go }) {
       : `${s.items} ${s.items === 1 ? "artikel" : "artikelen"}`;
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-help-id="bestellingen-samenvatting">
       <Card
         icon={ClipboardList}
         label="Bestellingen"

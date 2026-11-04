@@ -102,16 +102,19 @@ export function FavoriteButton({
   p,
   className,
   onChange,
+  helpId,
 }: {
   p: ShopProduct;
   className?: string;
   onChange?: (on: boolean) => void;
+  helpId?: string;
 }) {
   const [on, setOn] = useState(p.favorite);
   const [, start] = useTransition();
   return (
     <button
       type="button"
+      data-help-id={helpId}
       aria-pressed={on}
       aria-label={on ? `${p.name} uit favorieten` : `${p.name} als favoriet bewaren`}
       onClick={(e) => {
@@ -182,6 +185,7 @@ export function ProductCard({
 
   return (
     <article
+      data-help-id="winkel-kaart"
       className={cn(
         "group relative isolate flex flex-col overflow-hidden rounded-xl border bg-card transition hover:border-foreground/20 hover:shadow-md",
         mode !== "grid" && "w-[200px] shrink-0 sm:w-[220px]",
@@ -206,7 +210,7 @@ export function ProductCard({
             ))}
           </div>
         ) : null}
-        <FavoriteButton p={p} className="absolute top-2 right-2 z-10" onChange={onFavorite} />
+        <FavoriteButton p={p} className="absolute top-2 right-2 z-10" onChange={onFavorite} helpId="winkel-kaart-favoriet" />
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-3">
@@ -255,6 +259,7 @@ export function ProductCard({
           {canQuick ? (
             <button
               type="button"
+              data-help-id="winkel-kaart-toevoegen"
               onClick={() => {
                 add(p, quick, 1);
                 setAdded(true);
@@ -268,6 +273,7 @@ export function ProductCard({
           ) : (
             <button
               type="button"
+              data-help-id="winkel-kaart-kies-maat"
               onClick={onOpen}
               className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border px-2 text-sm font-medium transition hover:bg-muted"
             >

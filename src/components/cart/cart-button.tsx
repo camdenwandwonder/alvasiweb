@@ -30,6 +30,7 @@ export function CartButton() {
   return (
     <button
       type="button"
+      data-help-id="kop-winkelwagen"
       onClick={() => cart.setDrawerOpen(true)}
       aria-label={`${label}: ${cart.count} ${cart.count === 1 ? "artikel" : "artikelen"}${amount ? `, ${amount}` : ""}`}
       aria-haspopup="dialog"

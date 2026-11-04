@@ -79,7 +79,7 @@ export function MonthTab({
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2" data-help-id="maandoverzicht-maand">
         <Button variant="outline" size="icon-sm" aria-label="Vorige maand" onClick={() => setMonth(shift(month, -1))}>
           <ChevronLeft className="h-4 w-4" />
         </Button>
@@ -333,7 +333,7 @@ function Attention({
   if (!groups.length && !data.pendingRequests) return null;
 
   return (
-    <section className="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+    <section className="rounded-xl border border-amber-200 bg-amber-50/50 p-4" data-help-id="maandoverzicht-aandacht">
       <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold">
         <AlertTriangle className="h-4 w-4 text-amber-600" /> Aandacht nodig
         <span className="font-normal text-muted-foreground">· stand van vandaag</span>

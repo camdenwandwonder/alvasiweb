@@ -20,7 +20,7 @@ export function CompaniesTable({ companies }: { companies: CompanyRow[] }) {
       header: "Bedrijf",
       sortAccessor: (c) => c.name.toLowerCase(),
       cell: (c) => (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3" data-help-id="bedrijven-rij">
           {c.logo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

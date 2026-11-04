@@ -105,6 +105,7 @@ export function PeopleTab({
         <div className="relative w-full sm:max-w-xs">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            data-help-id="personeel-zoek"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Zoek op naam of e-mail"
@@ -121,7 +122,7 @@ export function PeopleTab({
         </NativeSelect>
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div data-help-id="personeel-filters" className="flex flex-wrap gap-1.5">
         {chips
           .filter((c) => c.show)
           .map((c) => {
@@ -185,6 +186,7 @@ export function PeopleTab({
             {shown.map((p) => (
               <tr
                 key={p.id}
+                data-help-id="personeel-rij"
                 onClick={() => onOpen(p.id)}
                 className="cursor-pointer align-middle hover:bg-muted/30"
               >
@@ -315,7 +317,7 @@ function BulkBar({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--brand)]/30 bg-[var(--brand)]/5 px-3 py-2 text-sm">
+    <div data-help-id="personeel-selectie-balk" className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--brand)]/30 bg-[var(--brand)]/5 px-3 py-2 text-sm">
       <span className="font-medium">{ids.length} geselecteerd</span>
       <span className="mx-1 h-5 w-px bg-border" />
       <NativeSelect value={roleId} onChange={(e) => setRoleId(e.target.value)} className="h-9 w-48">

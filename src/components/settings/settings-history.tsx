@@ -29,7 +29,7 @@ export function SettingsHistory({
 
   return (
     <div>
-      <ol className="divide-y rounded-xl border bg-card">
+      <ol data-help-id="wijzigingen-lijst" className="divide-y rounded-xl border bg-card">
         {entries.map((e) => (
           <li key={e.id} className="flex flex-col gap-0.5 px-4 py-3 text-sm sm:flex-row sm:items-baseline sm:gap-4">
             <span className="w-44 shrink-0 text-xs text-muted-foreground tabular-nums">

@@ -147,7 +147,7 @@ export function NewUserDialog({ companyId, roles }: { companyId: string; roles: 
         }
       }}
     >
-      <DialogTrigger render={<Button />}>
+      <DialogTrigger render={<Button data-help-id="personeel-nieuwe-medewerker" />}>
         <Plus className="h-4 w-4" /> Nieuwe medewerker
       </DialogTrigger>
       <DialogContent>

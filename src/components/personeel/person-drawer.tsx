@@ -114,12 +114,14 @@ export function PersonDrawer({
               )}
             </span>
           </div>
-          <RoleSelect data={data} person={person} disabled={!perms.update || isSelf} />
+          <div data-help-id="persoon-functie">
+            <RoleSelect data={data} person={person} disabled={!perms.update || isSelf} />
+          </div>
         </SheetHeader>
 
         <div className="space-y-6 px-4 pb-8">
           {/* Wat kan … ? */}
-          <section>
+          <section data-help-id="persoon-wat-kan">
             <h3 className="mb-2 text-sm font-semibold">Wat kan {first}?</h3>
             <ul className="space-y-2 rounded-xl border bg-card p-3">
               {whatCan(data, person).map((l, i) => (
@@ -150,6 +152,7 @@ export function PersonDrawer({
               ))}
             </ul>
             <Link
+              data-help-id="persoon-winkel-bekijken"
               href={previewHref}
               className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-2")}
             >
@@ -167,7 +170,7 @@ export function PersonDrawer({
 
           {/* Maten */}
           {data.sizeSets.length ? (
-            <section>
+            <section data-help-id="persoon-maten">
               <div className="mb-2 flex items-center justify-between">
                 <h3 className="text-sm font-semibold">Standaardmaten</h3>
                 {perms.update ? (
@@ -241,7 +244,7 @@ export function PersonDrawer({
 
           {/* Account */}
           {perms.update || perms.remove ? (
-            <section className="border-t pt-4">
+            <section className="border-t pt-4" data-help-id="persoon-account">
               <h3 className="mb-2 text-sm font-semibold">Account</h3>
               <div className="flex flex-wrap gap-2">
                 {perms.update ? (
@@ -335,7 +338,7 @@ function BudgetSection({
   }
 
   return (
-    <section>
+    <section data-help-id="persoon-budget">
       <div className="mb-2 flex items-center justify-between">
         <h3 className="text-sm font-semibold">Budget</h3>
         {own ? (
@@ -447,7 +450,7 @@ function CapsSection({
   }
 
   return (
-    <section>
+    <section data-help-id="persoon-maxima">
       <h3 className="mb-2 text-sm font-semibold">Maximum per product</h3>
       <div className="rounded-xl border text-sm">
         {caps.length === 0 ? (

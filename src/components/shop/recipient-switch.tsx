@@ -47,6 +47,7 @@ export function RecipientSwitch({
       trigger={({ toggle, open }) => (
         <button
           type="button"
+          data-help-id="namens-kiezen"
           onClick={toggle}
           aria-expanded={open}
           className={cn(

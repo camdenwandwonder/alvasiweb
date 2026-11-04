@@ -69,7 +69,9 @@ export function FilterSelect({
   onChange,
   single = false,
   searchable,
+  helpId,
 }: {
+  helpId?: string;
   label: string;
   options: SelectOption[];
   value: string[];
@@ -92,6 +94,7 @@ export function FilterSelect({
       trigger={({ open, toggle }) => (
         <button
           type="button"
+          data-help-id={helpId}
           onClick={toggle}
           aria-expanded={open}
           className={cn(

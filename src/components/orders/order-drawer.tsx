@@ -91,7 +91,7 @@ export function OrderDrawer({
 
   return (
     <Sheet open onOpenChange={(o) => (o ? null : onClose())}>
-      <SheetContent className="flex w-full flex-col data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
+      <SheetContent data-help-id="bestelling-paneel" className="flex w-full flex-col data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
         <SheetHeader className="border-b pb-4">
           <div className="flex items-start gap-3 pr-8">
             <div className="min-w-0 flex-1">
@@ -346,21 +346,22 @@ function Footer({
     <div className="flex flex-wrap items-center gap-2 border-t bg-background px-4 py-3">
       {order.can.approve ? (
         <>
-          <Button onClick={() => decide("approve")} disabled={pending}>
+          <Button data-help-id="bestelling-goedkeuren" onClick={() => decide("approve")} disabled={pending}>
             <Check className="h-4 w-4" /> Goedkeuren
           </Button>
-          <Button variant="outline" onClick={() => decide("reject")} disabled={pending}>
+          <Button variant="outline" data-help-id="bestelling-afwijzen" onClick={() => decide("reject")} disabled={pending}>
             <X className="h-4 w-4" /> Afwijzen
           </Button>
         </>
       ) : null}
       {order.can.cancel ? (
-        <Button variant="outline" onClick={cancel} disabled={pending}>
+        <Button variant="outline" data-help-id="bestelling-annuleren" onClick={cancel} disabled={pending}>
           Annuleren
         </Button>
       ) : null}
       {order.can.reorder ? (
         <ReorderButton
+          helpId="bestelling-opnieuw"
           orderId={order.id}
           onDone={onClose}
           label={order.status === "rejected" ? "Opnieuw in winkelwagen" : "Opnieuw bestellen"}
@@ -369,6 +370,7 @@ function Footer({
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
       <div className="ml-auto flex gap-1">
         <a
+          data-help-id="bestelling-pakbon"
           href={`/print/pakbon?ids=${order.id}`}
           target="_blank"
           rel="noreferrer"
@@ -388,16 +390,19 @@ export function ReorderButton({
   orderId,
   onDone,
   label = "Opnieuw bestellen",
+  helpId,
 }: {
   orderId: string;
   onDone?: () => void;
   label?: string;
+  helpId?: string;
 }) {
   const cart = useCart();
   const router = useRouter();
   const [pending, start] = useTransition();
   return (
     <Button
+      data-help-id={helpId}
       variant="outline"
       disabled={pending}
       className={cn(pending && "opacity-70")}

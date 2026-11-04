@@ -1,6 +1,6 @@
 # Plan: een handleiding in het portaal, per rol, met visuele stappen
 
-Status: **plan, nog niet gebouwd** (4-11-2026).
+Status: **gebouwd** (4-11-2026), volgens de besluiten: opnamemodus, inhoud in de code, zoeken lokaal (betekeniszoeken en Claude-antwoorden later), Toon mij, "?"-paneel en afdrukken wel; geen feedbackmeting, geen ongevraagde meldingen.
 
 Doel: iedereen die het portaal gebruikt, vindt binnen een paar seconden hoe hij iets doet,
 en kan dat stap voor stap nadoen. Drie versies: voor **Alvasi** (superadmin), voor de

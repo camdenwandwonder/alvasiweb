@@ -165,3 +165,49 @@ body {
 .animate-fade-up {
   animation: alvasi-fade-up 0.6s ease-out both;
 }
+/* Handleiding: afdrukken of opslaan als pdf. */
+@media print {
+  [data-slot="sidebar"],
+  [data-slot="sidebar-trigger"],
+  [data-sidebar="sidebar"],
+  header,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  main,
+  [data-slot="sidebar-inset"] {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .afdruk {
+    max-width: none;
+    font-size: 11pt;
+  }
+  .afdruk-sop,
+  .afdruk-pagina,
+  .afdruk-deel {
+    break-before: page;
+  }
+  .afdruk figure,
+  .afdruk li,
+  .afdruk section > section {
+    break-inside: avoid;
+  }
+  .afdruk a {
+    text-decoration: none;
+    color: inherit;
+  }
+  .afdruk-voet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 4pt 0;
+    font-size: 9pt;
+    color: #666;
+    border-top: 0.5pt solid #ccc;
+  }
+  @page {
+    margin: 18mm 16mm 20mm 16mm;
+  }
+}

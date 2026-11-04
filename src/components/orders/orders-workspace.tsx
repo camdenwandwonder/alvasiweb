@@ -107,6 +107,13 @@ export function OrdersWorkspace({
               key={v.key}
               type="button"
               role="tab"
+              data-help-id={
+                v.key === "medewerkers"
+                  ? "bestellingen-weergave-medewerkers"
+                  : v.key === "producten"
+                    ? "bestellingen-weergave-producten"
+                    : "bestellingen-weergave-bestellingen"
+              }
               aria-selected={query.weergave === v.key}
               onClick={() => go({ weergave: v.key })}
               className={cn(

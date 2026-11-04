@@ -62,9 +62,16 @@ function fmtDate(iso: string): string {
   });
 }
 
-export function ProductionBoard({ orders: initial }: { orders: BoardOrder[] }) {
+export function ProductionBoard({
+  orders: initial,
+  initialView = "kanban",
+}: {
+  orders: BoardOrder[];
+  /** Starting view; the manual's capture mode opens the list directly. */
+  initialView?: "kanban" | "list";
+}) {
   const [orders, setOrders] = useState<BoardOrder[]>(initial);
-  const [view, setView] = useState<"kanban" | "list">("kanban");
+  const [view, setView] = useState<"kanban" | "list">(initialView);
   const [dragId, setDragId] = useState<string | null>(null);
   const [overCol, setOverCol] = useState<string | null>(null);
 
@@ -127,7 +134,7 @@ export function ProductionBoard({ orders: initial }: { orders: BoardOrder[] }) {
   return (
     <div>
       {/* View toggle */}
-      <div className="mb-4 inline-flex rounded-lg border bg-card p-0.5">
+      <div className="mb-4 inline-flex rounded-lg border bg-card p-0.5" data-help-id="productie-lijstweergave">
         <button
           onClick={() => setView("kanban")}
           className={cn(
@@ -153,12 +160,13 @@ export function ProductionBoard({ orders: initial }: { orders: BoardOrder[] }) {
       </div>
 
       {view === "kanban" ? (
-        <div className="flex gap-4 overflow-x-auto pb-4">
+        <div className="flex gap-4 overflow-x-auto pb-4" data-help-id="productie-bord">
           {COLUMNS.map((col) => {
             const list = byStatus(col.key);
             return (
               <div
                 key={col.key}
+                data-help-id="productie-kolom"
                 className={cn(
                   "w-80 shrink-0 rounded-xl p-1 transition",
                   overCol === col.key && "bg-[var(--brand)]/5 ring-2 ring-[var(--brand)]/30",
@@ -242,6 +250,7 @@ function OrderCard({
   return (
     <div
       draggable
+      data-help-id="productie-kaart"
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       className={cn(
@@ -272,6 +281,7 @@ function OrderCard({
             <li key={it.id} className="flex items-start gap-2">
               <input
                 type="checkbox"
+                data-help-id="productie-artikel-afvinken"
                 checked={it.checked}
                 onChange={(e) =>
                   onToggleItem(order.id, it.id, e.target.checked)
@@ -317,6 +327,7 @@ function OrderCard({
             variant="ghost"
             size="icon-sm"
             aria-label="Verwijderen"
+            data-help-id="productie-verwijderen"
             className="text-muted-foreground hover:text-destructive"
             onClick={(e) => {
               e.stopPropagation();
@@ -420,6 +431,7 @@ function ListView({
                   value={o.status}
                   onChange={(e) => onMove(o.id, e.target.value)}
                   className="h-9 w-44"
+                  data-help-id="productie-status-lijst"
                 >
                   {STATUS_OPTIONS.map((s) => (
                     <option key={s} value={s}>

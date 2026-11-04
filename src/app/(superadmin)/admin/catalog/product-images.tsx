@@ -103,6 +103,7 @@ export function ProductImages({
                 {!im.is_primary ? (
                   <button
                     type="button"
+                    data-help-id="product-foto-hoofd"
                     onClick={() => onPrimary(im.id)}
                     title="Als hoofdfoto"
                     className="flex h-6 w-6 items-center justify-center rounded-md bg-background/90 hover:bg-background"
@@ -127,6 +128,7 @@ export function ProductImages({
       {/* Compact dropzone — uploads (and saves) immediately, multiple at once */}
       <button
         type="button"
+        data-help-id="product-foto-upload"
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();

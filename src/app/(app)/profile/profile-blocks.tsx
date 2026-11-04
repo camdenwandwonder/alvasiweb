@@ -2,8 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { Check, KeyRound, Loader2, LogOut, PlusCircle, Ruler } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { Check, ClipboardList, KeyRound, Loader2, LogOut, PlusCircle, Ruler, ShieldCheck, Store } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Dialog,
@@ -16,6 +17,8 @@ import {
 import { Field } from "@/components/primitives";
 import { RequestBudgetDialog } from "@/components/request-budget-dialog";
 import { cn } from "@/lib/utils";
+import { formatAmount, PERIOD_LABEL, type Display, type OrderingSettings, type Period } from "@/lib/ordering";
+import type { PersonAllowance } from "@/lib/allowance";
 import { changeMyPassword, setMySize, signOutEverywhere, updatePersonal } from "./actions";
 
 export type ProfileSizeSet = {
@@ -82,6 +85,7 @@ export function SizesBlock({
             {set.chart ? (
               <button
                 type="button"
+                data-help-id="profiel-maattabel"
                 onClick={() => setChartFor(set)}
                 className="inline-flex items-center gap-1 text-sm text-[var(--brand)] hover:underline"
               >
@@ -238,7 +242,7 @@ export function RequestBudgetButton({ unit }: { unit: "euro" | "credits" }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button variant="outline" data-help-id="profiel-budget-aanvragen" onClick={() => setOpen(true)}>
         <PlusCircle className="h-4 w-4" /> Meer budget aanvragen
       </Button>
       {open ? <RequestBudgetDialog unit={unit} onClose={() => setOpen(false)} /> : null}
@@ -278,7 +282,7 @@ export function PasswordButton() {
 
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button variant="outline" data-help-id="profiel-wachtwoord" onClick={() => setOpen(true)}>
         <KeyRound className="h-4 w-4" /> Wachtwoord wijzigen
       </Button>
       {open ? (
@@ -350,6 +354,7 @@ export function SignOutEverywhereButton() {
   const [pending, start] = useTransition();
   return (
     <Button
+      data-help-id="profiel-overal-uitloggen"
       variant="outline"
       disabled={pending}
       onClick={() => {
@@ -362,5 +367,172 @@ export function SignOutEverywhereButton() {
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}
       Overal uitloggen
     </Button>
+  );
+}
+
+const PERIOD_SHORT: Record<string, string> = {
+  monthly: "deze maand",
+  quarterly: "dit kwartaal",
+  yearly: "dit jaar",
+  once: "in totaal",
+};
+
+/** One titled card on the profile page; also used by the manual's capture mode. */
+export function Block({
+  id,
+  title,
+  description,
+  helpId,
+  children,
+}: {
+  id: string;
+  title: string;
+  description?: string;
+  helpId?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} data-help-id={helpId} className="scroll-mt-20 rounded-xl border bg-card p-5">
+      <h2 className="text-base font-semibold">{title}</h2>
+      {description ? <p className="mt-0.5 mb-4 text-sm text-muted-foreground">{description}</p> : <div className="mb-3" />}
+      {children}
+    </section>
+  );
+}
+
+/** Read-only summary of budget, maxima, approval and rights. */
+export function BudgetBlock({
+  settings,
+  allowance,
+  display,
+  approvers,
+  roleName,
+  summary,
+  granted,
+  productNames,
+  canRequest,
+  canOrderForOthers,
+}: {
+  settings: OrderingSettings;
+  allowance: PersonAllowance;
+  display: Display;
+  approvers: string[];
+  roleName: string | null;
+  summary: string;
+  granted: { key: string; label: string }[];
+  productNames: Record<string, string>;
+  canRequest: boolean;
+  canOrderForOthers: boolean;
+}) {
+  const budget = allowance.budget;
+  const capIds = Object.keys(allowance.caps);
+  const pct = budget && budget.total > 0 ? Math.min(1, Math.max(0, budget.remaining / budget.total)) : 0;
+  const hidden = display === "hidden";
+  const unit = settings.payment === "credits" ? "credits" : "euro";
+
+  return (
+    <Block id="budget" helpId="profiel-budget" title="Mijn budget en rechten" description="Wat je mag bestellen en wie meekijkt.">
+      <div className="space-y-5">
+        {budget ? (
+          <div>
+            <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-sm font-medium">
+                {settings.payment === "credits" ? "Credits" : "Budget"}{" "}
+                {(PERIOD_LABEL[budget.period as Period] ?? "").toLowerCase()}
+              </p>
+              {hidden ? (
+                <p className="text-sm text-muted-foreground">
+                  {budget.remaining > 0 ? "Je hebt nog ruimte in je budget" : "Je budget is op"}
+                </p>
+              ) : (
+                <p className="text-sm">
+                  <span className="font-semibold">{formatAmount(Math.max(0, budget.remaining), settings.payment)}</span>
+                  <span className="text-muted-foreground"> van {formatAmount(budget.total, settings.payment)} over</span>
+                </p>
+              )}
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
+              <div
+                className={cn("h-full rounded-full", pct <= 0.15 ? "bg-amber-500" : "bg-[var(--brand)]")}
+                style={{ width: `${Math.round(pct * 100)}%` }}
+              />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              {budget.resetsAt
+                ? `Vernieuwt op ${new Date(budget.resetsAt).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}.`
+                : "Eenmalig budget."}
+              {!hidden && budget.extra > 0 ? ` Inclusief ${formatAmount(budget.extra, settings.payment)} extra budget.` : ""}
+            </p>
+          </div>
+        ) : settings.payment !== "none" ? (
+          <p className="text-sm text-muted-foreground">Er is voor jou geen budget ingesteld.</p>
+        ) : (
+          <p className="text-sm text-muted-foreground">Je bestelt zonder budget.</p>
+        )}
+
+        {capIds.length ? (
+          <div data-help-id="profiel-maxima">
+            <p className="mb-1.5 text-sm font-medium">Maximum per product</p>
+            <ul className="grid gap-1 text-sm sm:grid-cols-2">
+              {capIds.map((id) => {
+                const c = allowance.caps[id]!;
+                return (
+                  <li key={id} className="flex justify-between gap-3 rounded-md bg-muted/40 px-3 py-1.5">
+                    <span className="truncate">{productNames[id] ?? "Product"}</span>
+                    <span className={cn("shrink-0", c.remaining <= 0 ? "text-amber-700" : "text-muted-foreground")}>
+                      nog {Math.max(0, c.remaining)} van {c.max} {PERIOD_SHORT[c.period] ?? ""}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null}
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <p className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
+              <ShieldCheck className="h-4 w-4 text-muted-foreground" /> Goedkeuring
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {approvers.length
+                ? `Aanvragen worden beoordeeld door ${approvers.join(", ")}.`
+                : "Er is nog niemand die aanvragen kan goedkeuren."}
+            </p>
+          </div>
+          <div>
+            <p className="mb-1.5 text-sm font-medium">Wat je functie{roleName ? ` (${roleName})` : ""} mag</p>
+            <p className="mb-1 text-sm text-muted-foreground">{summary}</p>
+            <ul className="space-y-0.5 text-sm">
+              {granted.map((g) => (
+                <li key={g.key} className="flex items-start gap-1.5">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-600" /> {g.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {canOrderForOthers ? (
+          <p className="text-sm">
+            Je mag bestellen namens medewerkers — kies dat in de{" "}
+            <Link href="/products" className="font-medium text-[var(--brand)] hover:underline">
+              winkel
+            </Link>
+            .
+          </p>
+        ) : null}
+
+        <div className="flex flex-wrap gap-2">
+          {canRequest ? <RequestBudgetButton unit={unit} /> : null}
+          <Link href="/orders" className={buttonVariants({ variant: "outline" })}>
+            <ClipboardList className="h-4 w-4" /> Mijn bestellingen
+          </Link>
+          <Link href="/products" className={buttonVariants({ variant: "ghost" })}>
+            <Store className="h-4 w-4" /> Naar de winkel
+          </Link>
+        </div>
+      </div>
+    </Block>
   );
 }

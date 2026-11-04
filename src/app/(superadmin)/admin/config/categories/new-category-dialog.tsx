@@ -21,7 +21,7 @@ export function NewCategoryDialog() {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button />}>
+      <DialogTrigger render={<Button data-help-id="categorie-nieuw" />}>
         <Plus className="h-4 w-4" /> Nieuwe categorie
       </DialogTrigger>
       <DialogContent>

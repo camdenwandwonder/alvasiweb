@@ -174,7 +174,7 @@ export function RoleDrawer({
             </div>
           </Section>
 
-          <Section title="Wat mag deze functie?">
+          <Section title="Wat mag deze functie?" helpId="functie-rechten">
             {canRoles ? (
               <div className="mb-3 flex flex-wrap items-center gap-1.5 text-sm">
                 <span className="text-muted-foreground">Snel instellen als</span>
@@ -216,7 +216,7 @@ export function RoleDrawer({
           </Section>
 
           <Section title="Bestellen">
-            <div className="divide-y rounded-xl border">
+            <div className="divide-y rounded-xl border" data-help-id="functie-goedkeuring">
               <Toggle
                 label="Elke bestelling moet worden goedgekeurd"
                 hint={
@@ -231,7 +231,7 @@ export function RoleDrawer({
             </div>
 
             {s.payment !== "none" ? (
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 space-y-3" data-help-id="functie-budget">
                 <Field
                   label={`Budget in ${unit === "credits" ? "credits" : "euro"}`}
                   hint="Leeg laten = geen limiet. Persoonlijke uitzonderingen gaan voor."
@@ -269,6 +269,7 @@ export function RoleDrawer({
                       : ""}
                   </p>
                 ) : null}
+                <div data-help-id="functie-welkomst">
                 <Field
                   label={`Welkomstpakket in ${unit === "credits" ? "credits" : "euro"}`}
                   hint="Eenmalig extra budget voor nieuwe medewerkers met deze functie."
@@ -282,21 +283,24 @@ export function RoleDrawer({
                     className="w-36"
                   />
                 </Field>
+                </div>
               </div>
             ) : null}
 
             {s.capsEnabled ? (
+              <div data-help-id="functie-maxima">
               <CapsEditor
                 data={data}
                 caps={form.caps}
                 disabled={!canRules}
                 onChange={(caps) => set("caps", caps)}
               />
+              </div>
             ) : null}
           </Section>
 
           {data.categories.length ? (
-            <Section title="Catalogus">
+            <Section title="Catalogus" helpId="functie-catalogus">
               {fullCatalogue ? (
                 <p className="flex items-start gap-2 rounded-lg bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
                   <Info className="mt-0.5 h-4 w-4 shrink-0" />
@@ -341,7 +345,7 @@ export function RoleDrawer({
           ) : null}
 
           {data.products.length ? (
-            <Section title="Assortiment voor deze functie" icon={PackageOpen}>
+            <Section title="Assortiment voor deze functie" icon={PackageOpen} helpId="functie-assortiment">
               <AssortmentEditor
                 data={data}
                 items={form.products}
@@ -396,7 +400,7 @@ export function RoleDrawer({
         {canRoles || canRules ? (
           <div className="flex items-center gap-2 border-t bg-background px-4 py-3">
             {canRoles && !role.is_system ? (
-              <Button variant="ghost" className="text-red-600" onClick={() => setDeleting(true)}>
+              <Button variant="ghost" className="text-red-600" data-help-id="functie-verwijderen" onClick={() => setDeleting(true)}>
                 <Trash2 className="h-4 w-4" /> Verwijderen
               </Button>
             ) : null}
@@ -406,7 +410,7 @@ export function RoleDrawer({
                   Herstellen
                 </Button>
               ) : null}
-              <Button onClick={save} disabled={!dirty || pending || !form.name.trim()}>
+              <Button data-help-id="functie-opslaan" onClick={save} disabled={!dirty || pending || !form.name.trim()}>
                 {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 Opslaan
               </Button>
@@ -430,14 +434,16 @@ export function RoleDrawer({
 function Section({
   title,
   icon: Icon,
+  helpId,
   children,
 }: {
   title: string;
   icon?: typeof History;
+  helpId?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="pt-1">
+    <section className="pt-1" data-help-id={helpId}>
       <h3 className="mb-2 flex items-center gap-1.5 text-sm font-semibold">
         {Icon ? <Icon className="h-4 w-4 text-muted-foreground" /> : null}
         {title}

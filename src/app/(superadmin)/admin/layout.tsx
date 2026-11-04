@@ -14,6 +14,7 @@ const NAV: SidebarNavItem[] = [
   { href: "/admin/reports", label: "Rapportages", icon: "reports", group: "Systeem" },
   { href: "/admin/integrations", label: "Integraties", icon: "integrations", group: "Systeem" },
   { href: "/admin/config", label: "Configuratie", icon: "settings", group: "Systeem" },
+  { href: "/admin/handleiding", label: "Handleiding", icon: "help", group: "Systeem" },
 ];
 
 export default async function AdminLayout({
@@ -33,6 +34,8 @@ export default async function AdminLayout({
       userName={user.fullName ?? "Alvasi Beheer"}
       userEmail={user.email ?? ""}
       accountHref="/admin/account"
+      helpRol="superadmin"
+      helpBasePath="/admin/handleiding"
     >
       {children}
     </AppShell>

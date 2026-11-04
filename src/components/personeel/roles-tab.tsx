@@ -57,12 +57,12 @@ export function RolesTab({
         </p>
         <div className="flex gap-2">
           {data.roles.length > 1 ? (
-            <Button variant="outline" onClick={() => setComparing(true)}>
+            <Button variant="outline" data-help-id="functie-vergelijken" onClick={() => setComparing(true)}>
               <Columns3 className="h-4 w-4" /> Functies vergelijken
             </Button>
           ) : null}
           {perms.roles ? (
-            <Button onClick={() => setCreating(true)}>
+            <Button data-help-id="functie-nieuw" onClick={() => setCreating(true)}>
               <Plus className="h-4 w-4" /> Nieuwe functie
             </Button>
           ) : null}
@@ -76,6 +76,7 @@ export function RolesTab({
             <button
               key={role.id}
               type="button"
+              data-help-id="functie-kaart"
               onClick={() => onOpen(role.id)}
               className="group flex flex-col rounded-xl border bg-card p-4 text-left transition hover:border-[var(--brand)]/50 hover:shadow-sm"
             >

@@ -126,7 +126,7 @@ export function PersoneelWorkspace({
         </Link>
       ) : null}
 
-      <div role="tablist" className="flex gap-1 border-b">
+      <div role="tablist" data-help-id="personeel-tabs" className="flex gap-1 border-b">
         {tabs.map((t) => (
           <button
             key={t.key}

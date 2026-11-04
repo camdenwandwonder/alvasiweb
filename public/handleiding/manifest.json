@@ -1,0 +1,2084 @@
+{
+  "gemaaktOp": "2026-11-04T11:23:13.955Z",
+  "commit": "fc2b52a",
+  "opnames": {
+    "mw-login#login-formulier": {
+      "bestand": "/handleiding/opnames/mw-login__login-formulier.png",
+      "breedte": 640,
+      "hoogte": 284,
+      "markering": {
+        "x": 0.225,
+        "y": 0.14084507042253522,
+        "w": 0.55,
+        "h": 0.7183098591549296
+      }
+    },
+    "mw-profiel#profiel-maten": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-maten.png",
+      "breedte": 852,
+      "hoogte": 422,
+      "markering": {
+        "x": 0.06572769953051644,
+        "y": 0.0947867298578199,
+        "w": 0.9061032863849765,
+        "h": 0.8104265402843602
+      }
+    },
+    "mw-profiel#profiel-maattabel": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-maattabel.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.712890625,
+        "y": 0.45454545454545453,
+        "w": 0.216796875,
+        "h": 0.09090909090909091
+      }
+    },
+    "mw-kop#kop-budget": {
+      "bestand": "/handleiding/opnames/mw-kop__kop-budget.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.6741943359375,
+        "y": 0.4090909090909091,
+        "w": 0.2617431640625,
+        "h": 0.18181818181818182
+      }
+    },
+    "mw-kop#kop-winkelwagen": {
+      "bestand": "/handleiding/opnames/mw-kop__kop-winkelwagen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.7934814453125,
+        "y": 0.03409090909090909,
+        "w": 0.1815185546875,
+        "h": 0.18181818181818182
+      }
+    },
+    "mw-winkel-raster#winkel-raster": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-raster.png",
+      "breedte": 1056,
+      "hoogte": 541,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.09200184928340269,
+        "w": 0.9242424242424242,
+        "h": 0.8520573277854832
+      }
+    },
+    "mw-winkel-raster#winkel-kaart-toevoegen": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-kaart-toevoegen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.3390625,
+        "y": 0.6397727272727273,
+        "w": 0.321875,
+        "h": 0.16363636363636364
+      }
+    },
+    "mw-wagen-paneel#wagen-afronden": {
+      "bestand": "/handleiding/opnames/mw-wagen-paneel__wagen-afronden.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.3328125,
+        "y": 0.4727272727272727,
+        "w": 0.6359375,
+        "h": 0.23636363636363636
+      }
+    },
+    "mw-afronden#afronden-overzicht": {
+      "bestand": "/handleiding/opnames/mw-afronden__afronden-overzicht.png",
+      "breedte": 640,
+      "hoogte": 442,
+      "markering": {
+        "x": 0.36875,
+        "y": 0.09049773755656108,
+        "w": 0.59375,
+        "h": 0.8190045248868778
+      }
+    },
+    "mw-winkel-raster#winkel-zoek": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-zoek.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.25,
+        "y": 0.41818181818181815,
+        "w": 0.5,
+        "h": 0.16363636363636364
+      }
+    },
+    "mw-winkel-raster#winkel-filter-categorie": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-filter-categorie.png",
+      "breedte": 1064,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05639097744360902,
+        "y": 0.42727272727272725,
+        "w": 0.924812030075188,
+        "h": 0.14545454545454545
+      }
+    },
+    "mw-winkel-raster#winkel-filter-maat": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-filter-maat.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.34805908203125,
+        "y": 0.41818181818181815,
+        "w": 0.3038818359375,
+        "h": 0.16363636363636364
+      }
+    },
+    "mw-winkel-raster#winkel-sorteer": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-sorteer.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.40518798828125,
+        "y": 0.41818181818181815,
+        "w": 0.1896240234375,
+        "h": 0.16363636363636364
+      }
+    },
+    "mw-winkel-lijst#winkel-weergave": {
+      "bestand": "/handleiding/opnames/mw-winkel-lijst__winkel-weergave.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.840625,
+        "y": 0.41363636363636364,
+        "w": 0.121875,
+        "h": 0.17272727272727273
+      }
+    },
+    "mw-winkel-paneel#winkel-paneel": {
+      "bestand": "/handleiding/opnames/mw-winkel-paneel__winkel-paneel.png",
+      "breedte": 656,
+      "hoogte": 800,
+      "markering": {
+        "x": 0.12195121951219512,
+        "y": 0,
+        "w": 0.8780487804878049,
+        "h": 1
+      }
+    },
+    "mw-winkel-paneel#winkel-paneel-maat": {
+      "bestand": "/handleiding/opnames/mw-winkel-paneel__winkel-paneel-maat.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1328125,
+        "y": 0.41363636363636364,
+        "w": 0.8359375,
+        "h": 0.17272727272727273
+      }
+    },
+    "mw-winkel-paneel#winkel-paneel-maattabel": {
+      "bestand": "/handleiding/opnames/mw-winkel-paneel__winkel-paneel-maattabel.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.841015625,
+        "y": 0.45454545454545453,
+        "w": 0.127734375,
+        "h": 0.09090909090909091
+      }
+    },
+    "mw-winkel-zonder-maten#winkel-kaart-kies-maat": {
+      "bestand": "/handleiding/opnames/mw-winkel-zonder-maten__winkel-kaart-kies-maat.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.3390625,
+        "y": 0.5670454545454545,
+        "w": 0.321875,
+        "h": 0.16363636363636364
+      }
+    },
+    "mw-winkel-paneel#winkel-paneel-aantal": {
+      "bestand": "/handleiding/opnames/mw-winkel-paneel__winkel-paneel-aantal.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.3984375,
+        "y": 0.40767045454545453,
+        "w": 0.203125,
+        "h": 0.19090909090909092
+      }
+    },
+    "mw-winkel-paneel#winkel-paneel-toevoegen": {
+      "bestand": "/handleiding/opnames/mw-winkel-paneel__winkel-paneel-toevoegen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.69375,
+        "y": 0.7454545454545455,
+        "w": 0.275,
+        "h": 0.2
+      }
+    },
+    "mw-winkel-raster#winkel-kaart": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-kaart.png",
+      "breedte": 640,
+      "hoogte": 541,
+      "markering": {
+        "x": 0.31875,
+        "y": 0.09200184928340269,
+        "w": 0.3625,
+        "h": 0.8520573277854832
+      }
+    },
+    "mw-profiel#profiel-maxima": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-maxima.png",
+      "breedte": 810,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.04938271604938271,
+        "y": 0.6681818181818182,
+        "w": 0.9012345679012346,
+        "h": 0.2636363636363636
+      }
+    },
+    "mw-winkel-raster#winkel-kaart-favoriet": {
+      "bestand": "/handleiding/opnames/mw-winkel-raster__winkel-kaart-favoriet.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.475,
+        "y": 0.42727272727272725,
+        "w": 0.05,
+        "h": 0.14545454545454545
+      }
+    },
+    "mw-winkel#winkel-filter-categorie": {
+      "bestand": "/handleiding/opnames/mw-winkel__winkel-filter-categorie.png",
+      "breedte": 1064,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05639097744360902,
+        "y": 0.42727272727272725,
+        "w": 0.924812030075188,
+        "h": 0.14545454545454545
+      }
+    },
+    "mw-winkel#winkel-starterspakket": {
+      "bestand": "/handleiding/opnames/mw-winkel__winkel-starterspakket.png",
+      "breedte": 1056,
+      "hoogte": 616,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.12951684937068617,
+        "w": 0.9242424242424242,
+        "h": 0.8700771416971174
+      }
+    },
+    "mw-winkel#winkel-eerder-besteld": {
+      "bestand": "/handleiding/opnames/mw-winkel__winkel-eerder-besteld.png",
+      "breedte": 1056,
+      "hoogte": 566,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.07070260715863898,
+        "w": 0.9242424242424242,
+        "h": 0.8585947856827221
+      }
+    },
+    "mw-profiel#profiel-budget": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-budget.png",
+      "breedte": 852,
+      "hoogte": 538,
+      "markering": {
+        "x": 0.06572769953051644,
+        "y": 0.14869888475836432,
+        "w": 0.9061032863849765,
+        "h": 0.8513011152416357
+      }
+    },
+    "mw-wagen-paneel#wagen-paneel": {
+      "bestand": "/handleiding/opnames/mw-wagen-paneel__wagen-paneel.png",
+      "breedte": 640,
+      "hoogte": 800,
+      "markering": {
+        "x": 0.3,
+        "y": 0,
+        "w": 0.7,
+        "h": 1
+      }
+    },
+    "mw-wagen-paneel#wagen-regel-aantal": {
+      "bestand": "/handleiding/opnames/mw-wagen-paneel__wagen-regel-aantal.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4515625,
+        "y": 0.42272727272727273,
+        "w": 0.153125,
+        "h": 0.15454545454545454
+      }
+    },
+    "mw-wagen-paneel#wagen-regel-verwijderen": {
+      "bestand": "/handleiding/opnames/mw-wagen-paneel__wagen-regel-verwijderen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.6234375,
+        "y": 0.45454545454545453,
+        "w": 0.11884765625,
+        "h": 0.09090909090909091
+      }
+    },
+    "mw-afronden#afronden-later": {
+      "bestand": "/handleiding/opnames/mw-afronden__afronden-later.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4251220703125,
+        "y": 0.45454545454545453,
+        "w": 0.149755859375,
+        "h": 0.09090909090909091
+      }
+    },
+    "mw-afronden#afronden-regel-maat": {
+      "bestand": "/handleiding/opnames/mw-afronden__afronden-regel-maat.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.36953125,
+        "y": 0.42727272727272725,
+        "w": 0.2609375,
+        "h": 0.14545454545454545
+      }
+    },
+    "mw-afronden#afronden-adres": {
+      "bestand": "/handleiding/opnames/mw-afronden__afronden-adres.png",
+      "breedte": 652,
+      "hoogte": 378,
+      "markering": {
+        "x": 0.06134969325153374,
+        "y": 0.21164021164021163,
+        "w": 0.8773006134969326,
+        "h": 0.7883597883597884
+      }
+    },
+    "mw-afronden#afronden-referentie": {
+      "bestand": "/handleiding/opnames/mw-afronden__afronden-referentie.png",
+      "breedte": 652,
+      "hoogte": 228,
+      "markering": {
+        "x": 0.06134969325153374,
+        "y": 0.17543859649122806,
+        "w": 0.8773006134969326,
+        "h": 0.6491228070175439
+      }
+    },
+    "mw-afronden#afronden-plaatsen": {
+      "bestand": "/handleiding/opnames/mw-afronden__afronden-plaatsen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4015625,
+        "y": 0.38181818181818183,
+        "w": 0.528125,
+        "h": 0.23636363636363636
+      }
+    },
+    "mw-afronden-aanvraag#afronden-overzicht": {
+      "bestand": "/handleiding/opnames/mw-afronden-aanvraag__afronden-overzicht.png",
+      "breedte": 640,
+      "hoogte": 616,
+      "markering": {
+        "x": 0.36875,
+        "y": 0.06493506493506493,
+        "w": 0.59375,
+        "h": 0.8701298701298701
+      }
+    },
+    "mw-afronden-aanvraag#afronden-reden": {
+      "bestand": "/handleiding/opnames/mw-afronden-aanvraag__afronden-reden.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4015625,
+        "y": 0.29545454545454547,
+        "w": 0.528125,
+        "h": 0.4090909090909091
+      }
+    },
+    "mw-afronden-aanvraag#afronden-plaatsen": {
+      "bestand": "/handleiding/opnames/mw-afronden-aanvraag__afronden-plaatsen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4015625,
+        "y": 0.38181818181818183,
+        "w": 0.528125,
+        "h": 0.23636363636363636
+      }
+    },
+    "mw-bestellingen#": {
+      "bestand": "/handleiding/opnames/mw-bestellingen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "mw-bestellingen#bestellingen-rij": {
+      "bestand": "/handleiding/opnames/mw-bestellingen__bestellingen-rij.png",
+      "breedte": 1054,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05218216318785579,
+        "y": 0.3574928977272727,
+        "w": 0.9240986717267552,
+        "h": 0.28501420454545456
+      }
+    },
+    "mw-bestellingen#bestellingen-tabs-status": {
+      "bestand": "/handleiding/opnames/mw-bestellingen__bestellingen-tabs-status.png",
+      "breedte": 848,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.04718024327312938,
+        "y": 0.43636363636363634,
+        "w": 0.9056395134537413,
+        "h": 0.12727272727272726
+      }
+    },
+    "mw-bestellingen#bestellingen-periode": {
+      "bestand": "/handleiding/opnames/mw-bestellingen__bestellingen-periode.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.3375,
+        "y": 0.41818181818181815,
+        "w": 0.325,
+        "h": 0.16363636363636364
+      }
+    },
+    "mw-bestellingen#bestellingen-zoek": {
+      "bestand": "/handleiding/opnames/mw-bestellingen__bestellingen-zoek.png",
+      "breedte": 840,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.06666666666666667,
+        "y": 0.41818181818181815,
+        "w": 0.9047619047619048,
+        "h": 0.16363636363636364
+      }
+    },
+    "mw-bestellingen#bestellingen-exporteren": {
+      "bestand": "/handleiding/opnames/mw-bestellingen__bestellingen-exporteren.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.702978515625,
+        "y": 0.4,
+        "w": 0.259521484375,
+        "h": 0.2
+      }
+    },
+    "mw-profiel#profiel-budget-aanvragen": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-budget-aanvragen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.32000732421875,
+        "y": 0.4,
+        "w": 0.3599853515625,
+        "h": 0.2
+      }
+    },
+    "mw-profiel#profiel-gegevens": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-gegevens.png",
+      "breedte": 852,
+      "hoogte": 308,
+      "markering": {
+        "x": 0.06572769953051644,
+        "y": 0.12987012987012986,
+        "w": 0.9061032863849765,
+        "h": 0.7402597402597403
+      }
+    },
+    "mw-profiel#profiel-beveiliging": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-beveiliging.png",
+      "breedte": 852,
+      "hoogte": 228,
+      "markering": {
+        "x": 0.06572769953051644,
+        "y": 0.24561403508771928,
+        "w": 0.9061032863849765,
+        "h": 0.6491228070175439
+      }
+    },
+    "mw-profiel#profiel-wachtwoord": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-wachtwoord.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.332568359375,
+        "y": 0.5954545454545455,
+        "w": 0.33486328125,
+        "h": 0.2
+      }
+    },
+    "mw-profiel#profiel-overal-uitloggen": {
+      "bestand": "/handleiding/opnames/mw-profiel__profiel-overal-uitloggen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.35966796875,
+        "y": 0.5954545454545455,
+        "w": 0.2806640625,
+        "h": 0.2
+      }
+    },
+    "bh-start#": {
+      "bestand": "/handleiding/opnames/bh-start.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-goedkeuringen#": {
+      "bestand": "/handleiding/opnames/bh-goedkeuringen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-goedkeuringen#goedkeuringen-bestelling": {
+      "bestand": "/handleiding/opnames/bh-goedkeuringen__goedkeuringen-bestelling.png",
+      "breedte": 1056,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.20454545454545456,
+        "w": 0.9242424242424242,
+        "h": 0.5909090909090909
+      }
+    },
+    "bh-goedkeuringen#goedkeuringen-budgetaanvraag": {
+      "bestand": "/handleiding/opnames/bh-goedkeuringen__goedkeuringen-budgetaanvraag.png",
+      "breedte": 1056,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.2636363636363636,
+        "w": 0.9242424242424242,
+        "h": 0.4727272727272727
+      }
+    },
+    "bh-bestellingen#bestellingen-periode": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-periode.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.3375,
+        "y": 0.41818181818181815,
+        "w": 0.325,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-bestellingen#bestellingen-zoek": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-zoek.png",
+      "breedte": 840,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.06666666666666667,
+        "y": 0.41818181818181815,
+        "w": 0.9047619047619048,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-bestellingen#bestellingen-filter-medewerker": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-filter-medewerker.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.40169677734375,
+        "y": 0.41818181818181815,
+        "w": 0.1966064453125,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-bestellingen#bestellingen-meer-filters": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-meer-filters.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.47421875,
+        "y": 0.41818181818181815,
+        "w": 0.1854248046875,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-bestellingen#bestellingen-tabs-status": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-tabs-status.png",
+      "breedte": 854,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.0468384074941452,
+        "y": 0.43636363636363634,
+        "w": 0.9063231850117096,
+        "h": 0.12727272727272726
+      }
+    },
+    "bh-bestellingen#bestellingen-samenvatting": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-samenvatting.png",
+      "breedte": 1056,
+      "hoogte": 228,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.17543859649122806,
+        "w": 0.9242424242424242,
+        "h": 0.6491228070175439
+      }
+    },
+    "bh-bestellingen#bestellingen-weergave-medewerkers": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-weergave-medewerkers.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.36644287109375,
+        "y": 0.39886363636363636,
+        "w": 0.2671142578125,
+        "h": 0.20227272727272727
+      }
+    },
+    "bh-bestellingen-medewerkers#": {
+      "bestand": "/handleiding/opnames/bh-bestellingen-medewerkers.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-bestellingen#bestellingen-weergave-producten": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-weergave-producten.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.392138671875,
+        "y": 0.39886363636363636,
+        "w": 0.21572265625,
+        "h": 0.20227272727272727
+      }
+    },
+    "bh-bestellingen-producten#": {
+      "bestand": "/handleiding/opnames/bh-bestellingen-producten.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-bestellingen#bestellingen-rij": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-rij.png",
+      "breedte": 1054,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05218216318785579,
+        "y": 0.3159090909090909,
+        "w": 0.9240986717267552,
+        "h": 0.36818181818181817
+      }
+    },
+    "bh-bestellingen#bestellingen-exporteren": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-exporteren.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.702978515625,
+        "y": 0.4,
+        "w": 0.259521484375,
+        "h": 0.2
+      }
+    },
+    "bh-bestellingen#bestellingen-weergaven": {
+      "bestand": "/handleiding/opnames/bh-bestellingen__bestellingen-weergaven.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4285400390625,
+        "y": 0.4,
+        "w": 0.2619384765625,
+        "h": 0.2
+      }
+    },
+    "bh-personeel-medewerkers#personeel-nieuwe-medewerker": {
+      "bestand": "/handleiding/opnames/bh-personeel-medewerkers__personeel-nieuwe-medewerker.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.6383544921875,
+        "y": 0.4,
+        "w": 0.3241455078125,
+        "h": 0.2
+      }
+    },
+    "bh-personeel-medewerkers#personeel-rij": {
+      "bestand": "/handleiding/opnames/bh-personeel-medewerkers__personeel-rij.png",
+      "breedte": 1054,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05218216318785579,
+        "y": 0.3613636363636364,
+        "w": 0.9240986717267552,
+        "h": 0.2772727272727273
+      }
+    },
+    "bh-personeel-persoon#persoon-functie": {
+      "bestand": "/handleiding/opnames/bh-personeel-persoon__persoon-functie.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.3,
+        "w": 0.8484375,
+        "h": 0.21818181818181817
+      }
+    },
+    "bh-personeel-persoon#persoon-account": {
+      "bestand": "/handleiding/opnames/bh-personeel-persoon__persoon-account.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.4863636363636364,
+        "w": 0.8484375,
+        "h": 0.36818181818181817
+      }
+    },
+    "bh-personeel-medewerkers#personeel-filters": {
+      "bestand": "/handleiding/opnames/bh-personeel-medewerkers__personeel-filters.png",
+      "breedte": 1056,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.4318181818181818,
+        "w": 0.9242424242424242,
+        "h": 0.13636363636363635
+      }
+    },
+    "bh-personeel-persoon#persoon-maten": {
+      "bestand": "/handleiding/opnames/bh-personeel-persoon__persoon-maten.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.7045454545454546,
+        "w": 0.8484375,
+        "h": 0.2909090909090909
+      }
+    },
+    "bh-personeel-persoon#persoon-wat-kan": {
+      "bestand": "/handleiding/opnames/bh-personeel-persoon__persoon-wat-kan.png",
+      "breedte": 640,
+      "hoogte": 310,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.12903225806451613,
+        "w": 0.8484375,
+        "h": 0.7419354838709677
+      }
+    },
+    "bh-personeel-persoon#persoon-budget": {
+      "bestand": "/handleiding/opnames/bh-personeel-persoon__persoon-budget.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.22272727272727272,
+        "w": 0.8484375,
+        "h": 0.5545454545454546
+      }
+    },
+    "bh-personeel-persoon#persoon-maxima": {
+      "bestand": "/handleiding/opnames/bh-personeel-persoon__persoon-maxima.png",
+      "breedte": 640,
+      "hoogte": 244,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.16393442622950818,
+        "w": 0.8484375,
+        "h": 0.6721311475409836
+      }
+    },
+    "bh-personeel-persoon#persoon-winkel-bekijken": {
+      "bestand": "/handleiding/opnames/bh-personeel-persoon__persoon-winkel-bekijken.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.33963623046875,
+        "y": 0.41818181818181815,
+        "w": 0.3207275390625,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-personeel-medewerkers#personeel-zoek": {
+      "bestand": "/handleiding/opnames/bh-personeel-medewerkers__personeel-zoek.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.25,
+        "y": 0.4,
+        "w": 0.5,
+        "h": 0.2
+      }
+    },
+    "bh-personeel-medewerkers#personeel-tabs": {
+      "bestand": "/handleiding/opnames/bh-personeel-medewerkers__personeel-tabs.png",
+      "breedte": 1056,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.39886363636363636,
+        "w": 0.9242424242424242,
+        "h": 0.20227272727272727
+      }
+    },
+    "bh-personeel-functies#functie-nieuw": {
+      "bestand": "/handleiding/opnames/bh-personeel-functies__functie-nieuw.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.36685791015625,
+        "y": 0.4,
+        "w": 0.2662841796875,
+        "h": 0.2
+      }
+    },
+    "bh-personeel-functies#functie-kaart": {
+      "bestand": "/handleiding/opnames/bh-personeel-functies__functie-kaart.png",
+      "breedte": 640,
+      "hoogte": 326,
+      "markering": {
+        "x": 0.25208740234375,
+        "y": 0.12269938650306748,
+        "w": 0.4958251953125,
+        "h": 0.754601226993865
+      }
+    },
+    "bh-functie-paneel#functie-rechten": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-rechten.png",
+      "breedte": 640,
+      "hoogte": 800,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.12375,
+        "w": 0.8484375,
+        "h": 0.9925
+      }
+    },
+    "bh-functie-paneel#functie-opslaan": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-opslaan.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.81962890625,
+        "y": 0.7454545454545455,
+        "w": 0.15537109375,
+        "h": 0.2
+      }
+    },
+    "bh-functie-paneel#functie-goedkeuring": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-goedkeuring.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.36818181818181817,
+        "w": 0.8484375,
+        "h": 0.2636363636363636
+      }
+    },
+    "bh-functie-paneel#functie-budget": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-budget.png",
+      "breedte": 640,
+      "hoogte": 244,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.16393442622950818,
+        "w": 0.8484375,
+        "h": 0.6721311475409836
+      }
+    },
+    "bh-functie-paneel#functie-maxima": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-maxima.png",
+      "breedte": 640,
+      "hoogte": 288,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.1388888888888889,
+        "w": 0.8484375,
+        "h": 0.7222222222222222
+      }
+    },
+    "bh-functie-paneel#functie-welkomst": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-welkomst.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.35,
+        "w": 0.8484375,
+        "h": 0.3
+      }
+    },
+    "bh-functie-paneel#functie-catalogus": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-catalogus.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.35909090909090907,
+        "w": 0.8484375,
+        "h": 0.2818181818181818
+      }
+    },
+    "bh-functie-paneel#functie-assortiment": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-assortiment.png",
+      "breedte": 640,
+      "hoogte": 556,
+      "markering": {
+        "x": 0.1265625,
+        "y": 0.07194244604316546,
+        "w": 0.8484375,
+        "h": 0.8561151079136691
+      }
+    },
+    "bh-personeel-functies#functie-vergelijken": {
+      "bestand": "/handleiding/opnames/bh-personeel-functies__functie-vergelijken.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.34019775390625,
+        "y": 0.4,
+        "w": 0.3196044921875,
+        "h": 0.2
+      }
+    },
+    "bh-functie-paneel#functie-verwijderen": {
+      "bestand": "/handleiding/opnames/bh-functie-paneel__functie-verwijderen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.38382568359375,
+        "y": 0.7454545454545455,
+        "w": 0.2323486328125,
+        "h": 0.2
+      }
+    },
+    "bh-personeel-medewerkers#personeel-bestelregels": {
+      "bestand": "/handleiding/opnames/bh-personeel-medewerkers__personeel-bestelregels.png",
+      "breedte": 1056,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.35,
+        "w": 0.9242424242424242,
+        "h": 0.3
+      }
+    },
+    "bh-bestelregels-dialoog#bestelregels-betaling": {
+      "bestand": "/handleiding/opnames/bh-bestelregels-dialoog__bestelregels-betaling.png",
+      "breedte": 720,
+      "hoogte": 238,
+      "markering": {
+        "x": 0.05555555555555555,
+        "y": 0.16806722689075632,
+        "w": 0.8888888888888888,
+        "h": 0.6638655462184874
+      }
+    },
+    "bh-bestelregels-dialoog#bestelregels-opslaan": {
+      "bestand": "/handleiding/opnames/bh-bestelregels-dialoog__bestelregels-opslaan.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.422314453125,
+        "y": 0.4409090909090909,
+        "w": 0.15537109375,
+        "h": 0.2
+      }
+    },
+    "bh-bestelregels-credits#bestelregels-koers": {
+      "bestand": "/handleiding/opnames/bh-bestelregels-credits__bestelregels-koers.png",
+      "breedte": 720,
+      "hoogte": 451,
+      "markering": {
+        "x": 0.05555555555555555,
+        "y": 0.08869179600886919,
+        "w": 0.8888888888888888,
+        "h": 0.8226164079822617
+      }
+    },
+    "bh-bestelregels-credits#personeel-creditprijzen": {
+      "bestand": "/handleiding/opnames/bh-bestelregels-credits__personeel-creditprijzen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.5826171875,
+        "y": 0.41818181818181815,
+        "w": 0.2089111328125,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-creditprijzen#": {
+      "bestand": "/handleiding/opnames/bh-creditprijzen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-bestelregels-dialoog#bestelregels-maxima": {
+      "bestand": "/handleiding/opnames/bh-bestelregels-dialoog__bestelregels-maxima.png",
+      "breedte": 720,
+      "hoogte": 299,
+      "markering": {
+        "x": 0.05555555555555555,
+        "y": 0.13377926421404682,
+        "w": 0.8888888888888888,
+        "h": 0.7324414715719063
+      }
+    },
+    "bh-bestelregels-dialoog#bestelregels-drempel": {
+      "bestand": "/handleiding/opnames/bh-bestelregels-dialoog__bestelregels-drempel.png",
+      "breedte": 720,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05555555555555555,
+        "y": 0.2431818181818182,
+        "w": 0.8888888888888888,
+        "h": 0.5136363636363637
+      }
+    },
+    "bh-personeel-maandoverzicht#maandoverzicht-maand": {
+      "bestand": "/handleiding/opnames/bh-personeel-maandoverzicht__maandoverzicht-maand.png",
+      "breedte": 1056,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.41818181818181815,
+        "w": 0.9242424242424242,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-personeel-maandoverzicht#maandoverzicht-aandacht": {
+      "bestand": "/handleiding/opnames/bh-personeel-maandoverzicht__maandoverzicht-aandacht.png",
+      "breedte": 1056,
+      "hoogte": 302,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.13245033112582782,
+        "w": 0.9242424242424242,
+        "h": 0.7350993377483444
+      }
+    },
+    "bh-namens#namens-kiezen": {
+      "bestand": "/handleiding/opnames/bh-namens__namens-kiezen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.6140869140625,
+        "y": 0.4090909090909091,
+        "w": 0.3484130859375,
+        "h": 0.18181818181818182
+      }
+    },
+    "bh-instellingen-algemeen#instellingen-menu": {
+      "bestand": "/handleiding/opnames/bh-instellingen-algemeen__instellingen-menu.png",
+      "breedte": 640,
+      "hoogte": 390,
+      "markering": {
+        "x": 0.34375,
+        "y": 0.10256410256410256,
+        "w": 0.3125,
+        "h": 0.7948717948717948
+      }
+    },
+    "bh-instellingen-algemeen#algemeen-gegevens": {
+      "bestand": "/handleiding/opnames/bh-instellingen-algemeen__algemeen-gegevens.png",
+      "breedte": 816,
+      "hoogte": 339,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.11799410029498525,
+        "w": 0.9019607843137255,
+        "h": 0.7640117994100295
+      }
+    },
+    "bh-instellingen-algemeen#algemeen-bestelvoorkeuren": {
+      "bestand": "/handleiding/opnames/bh-instellingen-algemeen__algemeen-bestelvoorkeuren.png",
+      "breedte": 816,
+      "hoogte": 548,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.145985401459854,
+        "w": 0.9019607843137255,
+        "h": 0.8540145985401459
+      }
+    },
+    "bh-instellingen-huisstijl#huisstijl-logo": {
+      "bestand": "/handleiding/opnames/bh-instellingen-huisstijl__huisstijl-logo.png",
+      "breedte": 816,
+      "hoogte": 679,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.05891016200294551,
+        "w": 0.9019607843137255,
+        "h": 0.882179675994109
+      }
+    },
+    "bh-instellingen-huisstijl#huisstijl-opslaan": {
+      "bestand": "/handleiding/opnames/bh-instellingen-huisstijl__huisstijl-opslaan.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.37822265625,
+        "y": 0.6909090909090909,
+        "w": 0.2435546875,
+        "h": 0.2
+      }
+    },
+    "bh-instellingen-huisstijl#huisstijl-kleuren": {
+      "bestand": "/handleiding/opnames/bh-instellingen-huisstijl__huisstijl-kleuren.png",
+      "breedte": 816,
+      "hoogte": 395,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.20253164556962025,
+        "w": 0.9019607843137255,
+        "h": 0.7974683544303798
+      }
+    },
+    "bh-instellingen-huisstijl#huisstijl-voorbeeld": {
+      "bestand": "/handleiding/opnames/bh-instellingen-huisstijl__huisstijl-voorbeeld.png",
+      "breedte": 816,
+      "hoogte": 403,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.09925558312655088,
+        "w": 0.9019607843137255,
+        "h": 0.8014888337468983
+      }
+    },
+    "bh-instellingen-startpagina#startpagina-welkom": {
+      "bestand": "/handleiding/opnames/bh-instellingen-startpagina__startpagina-welkom.png",
+      "breedte": 816,
+      "hoogte": 429,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.09324009324009325,
+        "w": 0.9019607843137255,
+        "h": 0.8135198135198135
+      }
+    },
+    "bh-instellingen-startpagina#startpagina-mededeling": {
+      "bestand": "/handleiding/opnames/bh-instellingen-startpagina__startpagina-mededeling.png",
+      "breedte": 816,
+      "hoogte": 423,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.18912529550827423,
+        "w": 0.9019607843137255,
+        "h": 0.8108747044917257
+      }
+    },
+    "bh-instellingen-startpagina#startpagina-beelden": {
+      "bestand": "/handleiding/opnames/bh-instellingen-startpagina__startpagina-beelden.png",
+      "breedte": 816,
+      "hoogte": 559,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.09967557892381698,
+        "w": 0.9019607843137255,
+        "h": 0.8568072491330126
+      }
+    },
+    "bh-instellingen-leveradressen#adres-toevoegen": {
+      "bestand": "/handleiding/opnames/bh-instellingen-leveradressen__adres-toevoegen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.67587890625,
+        "y": 0.4,
+        "w": 0.28662109375,
+        "h": 0.2
+      }
+    },
+    "bh-adres-dialoog#adres-postcode-zoek": {
+      "bestand": "/handleiding/opnames/bh-adres-dialoog__adres-postcode-zoek.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4220703125,
+        "y": 0.4,
+        "w": 0.155859375,
+        "h": 0.2
+      }
+    },
+    "bh-instellingen-leveradressen#adres-kaart": {
+      "bestand": "/handleiding/opnames/bh-instellingen-leveradressen__adres-kaart.png",
+      "breedte": 640,
+      "hoogte": 409,
+      "markering": {
+        "x": 0.2171875,
+        "y": 0.097799511002445,
+        "w": 0.565625,
+        "h": 0.80440097799511
+      }
+    },
+    "bh-instellingen-leveradressen#adres-archiveren": {
+      "bestand": "/handleiding/opnames/bh-instellingen-leveradressen__adres-archiveren.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4234375,
+        "y": 0.41818181818181815,
+        "w": 0.187890625,
+        "h": 0.16363636363636364
+      }
+    },
+    "bh-instellingen-wijzigingen#wijzigingen-lijst": {
+      "bestand": "/handleiding/opnames/bh-instellingen-wijzigingen__wijzigingen-lijst.png",
+      "breedte": 816,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.06862745098039216,
+        "y": 0.19090909090909092,
+        "w": 0.9019607843137255,
+        "h": 0.6181818181818182
+      }
+    },
+    "sa-bedrijven#bedrijven-nieuw": {
+      "bestand": "/handleiding/opnames/sa-bedrijven__bedrijven-nieuw.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.715673828125,
+        "y": 0.4,
+        "w": 0.246826171875,
+        "h": 0.2
+      }
+    },
+    "sa-bedrijf-tabs#bedrijf-tabs": {
+      "bestand": "/handleiding/opnames/sa-bedrijf-tabs__bedrijf-tabs.png",
+      "breedte": 1048,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.03815485505626351,
+        "y": 0.42727272727272725,
+        "w": 0.923690289887473,
+        "h": 0.14545454545454545
+      }
+    },
+    "sa-catalogus#catalogus-nieuw": {
+      "bestand": "/handleiding/opnames/sa-catalogus__catalogus-nieuw.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.7017333984375,
+        "y": 0.4,
+        "w": 0.2607666015625,
+        "h": 0.2
+      }
+    },
+    "sa-overzicht#admin-overzicht-kaarten": {
+      "bestand": "/handleiding/opnames/sa-overzicht__admin-overzicht-kaarten.png",
+      "breedte": 1056,
+      "hoogte": 248,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.16129032258064516,
+        "w": 0.9242424242424242,
+        "h": 0.6774193548387096
+      }
+    },
+    "sa-overzicht#": {
+      "bestand": "/handleiding/opnames/sa-overzicht.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-overzicht#admin-overzicht-recent": {
+      "bestand": "/handleiding/opnames/sa-overzicht__admin-overzicht-recent.png",
+      "breedte": 640,
+      "hoogte": 592,
+      "markering": {
+        "x": 0.225,
+        "y": 0.13513513513513514,
+        "w": 0.7375,
+        "h": 0.8648648648648649
+      }
+    },
+    "sa-productie-bord#productie-bord": {
+      "bestand": "/handleiding/opnames/sa-productie-bord__productie-bord.png",
+      "breedte": 1408,
+      "hoogte": 473,
+      "markering": {
+        "x": 0.056818181818181816,
+        "y": 0.08456659619450317,
+        "w": 0.9431818181818182,
+        "h": 0.8308668076109936
+      }
+    },
+    "sa-productie-bord#productie-kaart": {
+      "bestand": "/handleiding/opnames/sa-productie-bord__productie-kaart.png",
+      "breedte": 640,
+      "hoogte": 279,
+      "markering": {
+        "x": 0.25625,
+        "y": 0.1436265709156194,
+        "w": 0.4875,
+        "h": 0.7127468581687613
+      }
+    },
+    "sa-productie-bord#productie-kolom": {
+      "bestand": "/handleiding/opnames/sa-productie-bord__productie-kolom.png",
+      "breedte": 640,
+      "hoogte": 457,
+      "markering": {
+        "x": 0.25,
+        "y": 0.087527352297593,
+        "w": 0.5,
+        "h": 0.824945295404814
+      }
+    },
+    "sa-productie-lijst#productie-lijstweergave": {
+      "bestand": "/handleiding/opnames/sa-productie-lijst__productie-lijstweergave.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.363037109375,
+        "y": 0.41363636363636364,
+        "w": 0.27392578125,
+        "h": 0.17272727272727273
+      }
+    },
+    "sa-bestelling-wacht#productie-artikelen": {
+      "bestand": "/handleiding/opnames/sa-bestelling-wacht__productie-artikelen.png",
+      "breedte": 848,
+      "hoogte": 561,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.07130124777183601,
+        "w": 0.9056603773584906,
+        "h": 0.857397504456328
+      }
+    },
+    "sa-bestelling-wacht#productie-goedkeuren": {
+      "bestand": "/handleiding/opnames/sa-bestelling-wacht__productie-goedkeuren.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.41629638671875,
+        "y": 0.41818181818181815,
+        "w": 0.1674072265625,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-bestelling-wacht#productie-afwijzen": {
+      "bestand": "/handleiding/opnames/sa-bestelling-wacht__productie-afwijzen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.43370361328125,
+        "y": 0.41818181818181815,
+        "w": 0.1325927734375,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-productie-bord#productie-artikel-afvinken": {
+      "bestand": "/handleiding/opnames/sa-productie-bord__productie-artikel-afvinken.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4640625,
+        "y": 0.4636363636363636,
+        "w": 0.025,
+        "h": 0.07272727272727272
+      }
+    },
+    "sa-bestelling-productie#productie-proef-status": {
+      "bestand": "/handleiding/opnames/sa-bestelling-productie__productie-proef-status.png",
+      "breedte": 816,
+      "hoogte": 236,
+      "markering": {
+        "x": 0.049019607843137254,
+        "y": 0.3389830508474576,
+        "w": 0.9019607843137255,
+        "h": 0.6610169491525424
+      }
+    },
+    "sa-bestelling-productie#productie-proef-toevoegen": {
+      "bestand": "/handleiding/opnames/sa-bestelling-productie__productie-proef-toevoegen.png",
+      "breedte": 816,
+      "hoogte": 542,
+      "markering": {
+        "x": 0.049019607843137254,
+        "y": 0.07380073800738007,
+        "w": 0.9019607843137255,
+        "h": 0.8523985239852399
+      }
+    },
+    "sa-bestelling-productie#productie-status-volgende": {
+      "bestand": "/handleiding/opnames/sa-bestelling-productie__productie-status-volgende.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.3635498046875,
+        "y": 0.41818181818181815,
+        "w": 0.272900390625,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-productie-bord#productie-verwijderen": {
+      "bestand": "/handleiding/opnames/sa-productie-bord__productie-verwijderen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.471875,
+        "y": 0.41818181818181815,
+        "w": 0.05625,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-bestelling-wacht#productie-pakbon": {
+      "bestand": "/handleiding/opnames/sa-bestelling-wacht__productie-pakbon.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4814697265625,
+        "y": 0.41818181818181815,
+        "w": 0.1560302734375,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-bestelling-productie#productie-jamespro": {
+      "bestand": "/handleiding/opnames/sa-bestelling-productie__productie-jamespro.png",
+      "breedte": 848,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.2909090909090909,
+        "w": 0.9056603773584906,
+        "h": 0.41818181818181815
+      }
+    },
+    "sa-bestelling-jamespro-fout#productie-jamespro": {
+      "bestand": "/handleiding/opnames/sa-bestelling-jamespro-fout__productie-jamespro.png",
+      "breedte": 848,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.18181818181818182,
+        "w": 0.9056603773584906,
+        "h": 0.6363636363636364
+      }
+    },
+    "sa-bestelling-jamespro-fout#integraties-opnieuw": {
+      "bestand": "/handleiding/opnames/sa-bestelling-jamespro-fout__integraties-opnieuw.png",
+      "breedte": 816,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.049019607843137254,
+        "y": 0.41818181818181815,
+        "w": 0.9019607843137255,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-bedrijf-nieuw#bedrijf-nieuw-naam": {
+      "bestand": "/handleiding/opnames/sa-bedrijf-nieuw__bedrijf-nieuw-naam.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.19375,
+        "y": 0.4,
+        "w": 0.6125,
+        "h": 0.2
+      }
+    },
+    "sa-bedrijf-nieuw#bedrijf-nieuw-formulier": {
+      "bestand": "/handleiding/opnames/sa-bedrijf-nieuw__bedrijf-nieuw-formulier.png",
+      "breedte": 640,
+      "hoogte": 726,
+      "markering": {
+        "x": 0.19375,
+        "y": 0.11019283746556474,
+        "w": 0.6125,
+        "h": 0.8898071625344353
+      }
+    },
+    "sa-bedrijf-jamespro#bedrijf-jamespro": {
+      "bestand": "/handleiding/opnames/sa-bedrijf-jamespro__bedrijf-jamespro.png",
+      "breedte": 848,
+      "hoogte": 297,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.13468013468013468,
+        "w": 0.9056603773584906,
+        "h": 0.7306397306397306
+      }
+    },
+    "sa-bedrijf-jamespro-gekoppeld#bedrijf-jamespro": {
+      "bestand": "/handleiding/opnames/sa-bedrijf-jamespro-gekoppeld__bedrijf-jamespro.png",
+      "breedte": 848,
+      "hoogte": 246,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.16260162601626016,
+        "w": 0.9056603773584906,
+        "h": 0.6747967479674797
+      }
+    },
+    "sa-product-nieuw#product-nieuw-naam": {
+      "bestand": "/handleiding/opnames/sa-product-nieuw__product-nieuw-naam.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.075,
+        "y": 0.4,
+        "w": 0.85,
+        "h": 0.2
+      }
+    },
+    "sa-product-nieuw#product-nieuw-formulier": {
+      "bestand": "/handleiding/opnames/sa-product-nieuw__product-nieuw-formulier.png",
+      "breedte": 656,
+      "hoogte": 442,
+      "markering": {
+        "x": 0.06097560975609756,
+        "y": 0.09049773755656108,
+        "w": 0.8780487804878049,
+        "h": 0.8190045248868778
+      }
+    },
+    "sa-product-bewerken#product-basis": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-basis.png",
+      "breedte": 848,
+      "hoogte": 636,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.12578616352201258,
+        "w": 0.9056603773584906,
+        "h": 0.8742138364779874
+      }
+    },
+    "sa-product-bewerken#product-opties": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-opties.png",
+      "breedte": 848,
+      "hoogte": 349,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.11461318051575932,
+        "w": 0.9056603773584906,
+        "h": 0.7707736389684814
+      }
+    },
+    "sa-product-bewerken#product-levertijd": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-levertijd.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.21875,
+        "y": 0.6818181818181818,
+        "w": 0.5625,
+        "h": 0.2
+      }
+    },
+    "sa-product-bewerken#product-proef": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-proef.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.21875,
+        "y": 0.6090909090909091,
+        "w": 0.5625,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-product-bewerken#product-goedkeuring": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-goedkeuring.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.21875,
+        "y": 0.7636363636363637,
+        "w": 0.5625,
+        "h": 0.23636363636363636
+      }
+    },
+    "sa-product-bewerken#product-max-per-bestelling": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-max-per-bestelling.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.21875,
+        "y": 0.4,
+        "w": 0.5625,
+        "h": 0.2
+      }
+    },
+    "sa-product-bewerken#product-fotos": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-fotos.png",
+      "breedte": 848,
+      "hoogte": 404,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.09910956252419667,
+        "w": 0.9056603773584906,
+        "h": 0.8017808749516067
+      }
+    },
+    "sa-product-bewerken#product-foto-upload": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-foto-upload.png",
+      "breedte": 816,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.049019607843137254,
+        "y": 0.39545454545454545,
+        "w": 0.9019607843137255,
+        "h": 0.20909090909090908
+      }
+    },
+    "sa-product-bewerken#product-foto-hoofd": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-foto-hoofd.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.48125,
+        "y": 0.44545454545454544,
+        "w": 0.0375,
+        "h": 0.10909090909090909
+      }
+    },
+    "sa-product-bewerken#product-varianten": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-varianten.png",
+      "breedte": 816,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.049019607843137254,
+        "y": 0.425,
+        "w": 0.9019607843137255,
+        "h": 0.15
+      }
+    },
+    "sa-product-bewerken#product-maattabel": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-maattabel.png",
+      "breedte": 848,
+      "hoogte": 238,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.23358718487394958,
+        "w": 0.9056603773584906,
+        "h": 0.6638655462184874
+      }
+    },
+    "sa-product-maattabel#product-maattabel": {
+      "bestand": "/handleiding/opnames/sa-product-maattabel__product-maattabel.png",
+      "breedte": 848,
+      "hoogte": 523,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.10629780114722753,
+        "w": 0.9056603773584906,
+        "h": 0.847036328871893
+      }
+    },
+    "sa-product-maattabel#maattabel-opslaan": {
+      "bestand": "/handleiding/opnames/sa-product-maattabel__maattabel-opslaan.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4353271484375,
+        "y": 0.6526988636363636,
+        "w": 0.129345703125,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-product-bewerken#product-status": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-status.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.21875,
+        "y": 0.4,
+        "w": 0.5625,
+        "h": 0.2
+      }
+    },
+    "sa-product-bewerken#product-dupliceren": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-dupliceren.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.405810546875,
+        "y": 0.41818181818181815,
+        "w": 0.18837890625,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-product-bewerken#product-archiveren": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-archiveren.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4060546875,
+        "y": 0.41818181818181815,
+        "w": 0.187890625,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-product-bewerken#product-verwijderen": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-verwijderen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.471875,
+        "y": 0.41818181818181815,
+        "w": 0.165625,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-product-bewerken#product-prijs": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken__product-prijs.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.21875,
+        "y": 0.4,
+        "w": 0.5625,
+        "h": 0.2
+      }
+    },
+    "sa-categorieen#categorie-nieuw": {
+      "bestand": "/handleiding/opnames/sa-categorieen__categorie-nieuw.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.6713134765625,
+        "y": 0.4,
+        "w": 0.2911865234375,
+        "h": 0.2
+      }
+    },
+    "sa-categorie-bewerken#categorie-optie-as": {
+      "bestand": "/handleiding/opnames/sa-categorie-bewerken__categorie-optie-as.png",
+      "breedte": 816,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.049019607843137254,
+        "y": 0.3613636363636364,
+        "w": 0.9019607843137255,
+        "h": 0.2772727272727273
+      }
+    },
+    "sa-categorie-bewerken#categorie-opties": {
+      "bestand": "/handleiding/opnames/sa-categorie-bewerken__categorie-opties.png",
+      "breedte": 848,
+      "hoogte": 800,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": -0.2875,
+        "w": 0.9056603773584906,
+        "h": 1.575
+      }
+    },
+    "sa-categorie-bewerken#categorie-waarde-toevoegen": {
+      "bestand": "/handleiding/opnames/sa-categorie-bewerken__categorie-waarde-toevoegen.png",
+      "breedte": 782,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05115089514066496,
+        "y": 0.41818181818181815,
+        "w": 0.8976982097186701,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-categorie-bewerken#categorie-waarden": {
+      "bestand": "/handleiding/opnames/sa-categorie-bewerken__categorie-waarden.png",
+      "breedte": 782,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05115089514066496,
+        "y": 0.4318181818181818,
+        "w": 0.8976982097186701,
+        "h": 0.13636363636363635
+      }
+    },
+    "sa-categorie-bewerken#categorie-standaarden": {
+      "bestand": "/handleiding/opnames/sa-categorie-bewerken__categorie-standaarden.png",
+      "breedte": 848,
+      "hoogte": 406,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.18226600985221675,
+        "w": 0.9056603773584906,
+        "h": 0.8029556650246306
+      }
+    },
+    "sa-categorie-bewerken#categorie-maattabel": {
+      "bestand": "/handleiding/opnames/sa-categorie-bewerken__categorie-maattabel.png",
+      "breedte": 782,
+      "hoogte": 492,
+      "markering": {
+        "x": 0.05115089514066496,
+        "y": 0.08130081300813008,
+        "w": 0.8976982097186701,
+        "h": 0.8373983739837398
+      }
+    },
+    "sa-categorie-bewerken#maattabel-opslaan": {
+      "bestand": "/handleiding/opnames/sa-categorie-bewerken__maattabel-opslaan.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.4353271484375,
+        "y": 0.41818181818181815,
+        "w": 0.129345703125,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-rapportages#rapportages-kaarten": {
+      "bestand": "/handleiding/opnames/sa-rapportages__rapportages-kaarten.png",
+      "breedte": 1056,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.2,
+        "w": 0.9242424242424242,
+        "h": 0.6
+      }
+    },
+    "sa-rapportages#rapportages-per-bedrijf": {
+      "bestand": "/handleiding/opnames/sa-rapportages__rapportages-per-bedrijf.png",
+      "breedte": 1056,
+      "hoogte": 233,
+      "markering": {
+        "x": 0.05303030303030303,
+        "y": 0.17167381974248927,
+        "w": 0.9242424242424242,
+        "h": 0.6566523605150214
+      }
+    },
+    "sa-rapportages#rapportages-export": {
+      "bestand": "/handleiding/opnames/sa-rapportages__rapportages-export.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.7009033203125,
+        "y": 0.4,
+        "w": 0.2615966796875,
+        "h": 0.2
+      }
+    },
+    "sa-integraties-verbinden#integraties-sleutel": {
+      "bestand": "/handleiding/opnames/sa-integraties-verbinden__integraties-sleutel.png",
+      "breedte": 848,
+      "hoogte": 400,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.1,
+        "w": 0.9056603773584906,
+        "h": 0.8
+      }
+    },
+    "sa-integraties#integraties-sleutel": {
+      "bestand": "/handleiding/opnames/sa-integraties__integraties-sleutel.png",
+      "breedte": 848,
+      "hoogte": 250,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.16,
+        "w": 0.9056603773584906,
+        "h": 0.68
+      }
+    },
+    "sa-integraties#integraties-sjablonen": {
+      "bestand": "/handleiding/opnames/sa-integraties__integraties-sjablonen.png",
+      "breedte": 848,
+      "hoogte": 800,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0,
+        "w": 0.9056603773584906,
+        "h": 1.44
+      }
+    },
+    "sa-integraties#integraties-test": {
+      "bestand": "/handleiding/opnames/sa-integraties__integraties-test.png",
+      "breedte": 848,
+      "hoogte": 268,
+      "markering": {
+        "x": 0.04716981132075472,
+        "y": 0.14925373134328357,
+        "w": 0.9056603773584906,
+        "h": 0.7014925373134329
+      }
+    },
+    "sa-account#account-gegevens": {
+      "bestand": "/handleiding/opnames/sa-account__account-gegevens.png",
+      "breedte": 656,
+      "hoogte": 228,
+      "markering": {
+        "x": 0.06097560975609756,
+        "y": 0.17543859649122806,
+        "w": 0.8780487804878049,
+        "h": 0.6491228070175439
+      }
+    },
+    "sa-account#account-uitloggen": {
+      "bestand": "/handleiding/opnames/sa-account__account-uitloggen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.39591064453125,
+        "y": 0.45227272727272727,
+        "w": 0.2081787109375,
+        "h": 0.09545454545454546
+      }
+    },
+    "mw-login#": {
+      "bestand": "/handleiding/opnames/mw-login.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "mw-winkel#": {
+      "bestand": "/handleiding/opnames/mw-winkel.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "mw-afronden#": {
+      "bestand": "/handleiding/opnames/mw-afronden.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "mw-profiel#": {
+      "bestand": "/handleiding/opnames/mw-profiel.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-bestellingen#": {
+      "bestand": "/handleiding/opnames/bh-bestellingen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-personeel-medewerkers#": {
+      "bestand": "/handleiding/opnames/bh-personeel-medewerkers.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-personeel-functies#": {
+      "bestand": "/handleiding/opnames/bh-personeel-functies.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-personeel-maandoverzicht#": {
+      "bestand": "/handleiding/opnames/bh-personeel-maandoverzicht.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-bestelregels-dialoog#": {
+      "bestand": "/handleiding/opnames/bh-bestelregels-dialoog.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-instellingen-algemeen#": {
+      "bestand": "/handleiding/opnames/bh-instellingen-algemeen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-instellingen-huisstijl#": {
+      "bestand": "/handleiding/opnames/bh-instellingen-huisstijl.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-instellingen-startpagina#": {
+      "bestand": "/handleiding/opnames/bh-instellingen-startpagina.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-instellingen-leveradressen#": {
+      "bestand": "/handleiding/opnames/bh-instellingen-leveradressen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "bh-instellingen-wijzigingen#": {
+      "bestand": "/handleiding/opnames/bh-instellingen-wijzigingen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-productie-bord#": {
+      "bestand": "/handleiding/opnames/sa-productie-bord.png",
+      "breedte": 1440,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-bestelling-productie#": {
+      "bestand": "/handleiding/opnames/sa-bestelling-productie.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-bedrijven#": {
+      "bestand": "/handleiding/opnames/sa-bedrijven.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-bedrijf-tabs#": {
+      "bestand": "/handleiding/opnames/sa-bedrijf-tabs.png",
+      "breedte": 1440,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-catalogus#": {
+      "bestand": "/handleiding/opnames/sa-catalogus.png",
+      "breedte": 1440,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-product-bewerken#": {
+      "bestand": "/handleiding/opnames/sa-product-bewerken.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-categorieen#": {
+      "bestand": "/handleiding/opnames/sa-categorieen.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-rapportages#": {
+      "bestand": "/handleiding/opnames/sa-rapportages.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-integraties#": {
+      "bestand": "/handleiding/opnames/sa-integraties.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-account#": {
+      "bestand": "/handleiding/opnames/sa-account.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    }
+  }
+}

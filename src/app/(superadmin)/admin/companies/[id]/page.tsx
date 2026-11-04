@@ -1,24 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  Package,
-  Users,
-  Plus,
-  LayoutDashboard,
-  Palette,
-  UserCog,
-  ClipboardList,
-  ArrowRight,
-  Images,
-  MapPin,
-  Plug,
-} from "lucide-react";
+import { ArrowLeft, Package, Users, Plus, ArrowRight } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { CompanyTabsList } from "./company-tabs";
 import {
   PageHeader,
   EmptyState,
@@ -112,32 +100,7 @@ export default async function CompanyDetailPage({
       <PageHeader title={company.name} description={`/${company.slug}`} />
 
       <Tabs defaultValue={initialTab} className="w-full">
-        <TabsList>
-          <TabsTrigger value="overview">
-            <LayoutDashboard className="h-4 w-4" /> Overzicht
-          </TabsTrigger>
-          <TabsTrigger value="branding">
-            <Palette className="h-4 w-4" /> Instellingen en huisstijl
-          </TabsTrigger>
-          <TabsTrigger value="products">
-            <Package className="h-4 w-4" /> Producten
-          </TabsTrigger>
-          <TabsTrigger value="personeel">
-            <UserCog className="h-4 w-4" /> Personeel
-          </TabsTrigger>
-          <TabsTrigger value="bestellingen">
-            <ClipboardList className="h-4 w-4" /> Bestellingen
-          </TabsTrigger>
-          <TabsTrigger value="addresses">
-            <MapPin className="h-4 w-4" /> Leveradressen
-          </TabsTrigger>
-          <TabsTrigger value="jamespro">
-            <Plug className="h-4 w-4" /> JamesPRO
-          </TabsTrigger>
-          <TabsTrigger value="media">
-            <Images className="h-4 w-4" /> Startpagina
-          </TabsTrigger>
-        </TabsList>
+        <CompanyTabsList />
 
         {/* Overzicht */}
         <TabsContent value="overview" className="mt-4">
@@ -157,9 +120,11 @@ export default async function CompanyDetailPage({
 
         {/* Huisstijl */}
         <TabsContent value="branding" className="mt-4">
-          <div className="space-y-8">
+          <div className="space-y-8" data-help-id="bedrijf-instellingen">
             <CompanyDetailsBlock company={company} />
-            <AlvasiContactBlock company={company} editable />
+            <div data-help-id="bedrijf-alvasi-contact">
+              <AlvasiContactBlock company={company} editable />
+            </div>
             <OrderPrefsBlock companyId={id} prefs={readOrderPrefs(company.settings as Record<string, unknown>)} />
             <BrandingEditor
               companyId={id}
@@ -173,7 +138,7 @@ export default async function CompanyDetailPage({
             />
           </div>
 
-          <Card className="mt-6 border-destructive/30">
+          <Card className="mt-6 border-destructive/30" data-help-id="bedrijf-gevarenzone">
             <CardHeader>
               <CardTitle className="text-base text-destructive">
                 Gevarenzone
@@ -196,7 +161,7 @@ export default async function CompanyDetailPage({
         </TabsContent>
 
         {/* Producten */}
-        <TabsContent value="products" className="mt-4">
+        <TabsContent value="products" className="mt-4" data-help-id="bedrijf-producten">
           <div className="mb-4 flex justify-end">
             <Link
               href="/admin/catalog/new"
@@ -253,7 +218,7 @@ export default async function CompanyDetailPage({
         </TabsContent>
 
         {/* Personeel */}
-        <TabsContent value="personeel" className="mt-4">
+        <TabsContent value="personeel" className="mt-4" data-help-id="bedrijf-personeel">
           <PersoneelWorkspace
             data={personeel}
             perms={{
@@ -274,7 +239,7 @@ export default async function CompanyDetailPage({
 
         {/* Bestellingen */}
         <TabsContent value="bestellingen" className="mt-4">
-          <Card>
+          <Card data-help-id="bedrijf-bestellingen">
             <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-medium">Bestellingen van {company.name}</p>

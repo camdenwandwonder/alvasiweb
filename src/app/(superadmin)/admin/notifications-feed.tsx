@@ -14,11 +14,19 @@ type Notif = {
   created_at: string;
 };
 
-export function NotificationsFeed({ initial }: { initial: Notif[] }) {
+export function NotificationsFeed({
+  initial,
+  subscribe = true,
+}: {
+  initial: Notif[];
+  /** Off in the manual's capture mode, where there is no database. */
+  subscribe?: boolean;
+}) {
   const [items, setItems] = useState<Notif[]>(initial);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
+    if (!subscribe) return;
     const supabase = createClient();
     const channel = supabase
       .channel("superadmin-notifications")
@@ -39,7 +47,7 @@ export function NotificationsFeed({ initial }: { initial: Notif[] }) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [subscribe]);
 
   return (
     <div>

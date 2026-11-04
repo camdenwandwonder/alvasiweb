@@ -13,10 +13,11 @@ export const SETTINGS_SECTIONS = [
   { slug: "wijzigingen", label: "Wijzigingen", icon: History },
 ] as const;
 
-export function SettingsNav() {
+export function SettingsNav({ active: forced }: { active?: string } = {}) {
   const pathname = usePathname();
   const router = useRouter();
-  const active = SETTINGS_SECTIONS.find((s) => pathname.startsWith(`/settings/${s.slug}`))?.slug ?? "algemeen";
+  const active =
+    forced ?? SETTINGS_SECTIONS.find((s) => pathname.startsWith(`/settings/${s.slug}`))?.slug ?? "algemeen";
 
   return (
     <>
@@ -34,7 +35,7 @@ export function SettingsNav() {
         ))}
       </select>
 
-      <nav aria-label="Instellingen" className="hidden md:block">
+      <nav aria-label="Instellingen" data-help-id="instellingen-menu" className="hidden md:block">
         <ul className="space-y-0.5">
           {SETTINGS_SECTIONS.map((s) => (
             <li key={s.slug}>

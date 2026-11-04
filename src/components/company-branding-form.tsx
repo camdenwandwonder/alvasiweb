@@ -29,9 +29,10 @@ export function CompanyBrandingForm({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-      <form action={action} className="space-y-4">
+      <form action={action} className="space-y-4" data-help-id="bedrijf-nieuw-formulier">
         <Field label="Bedrijfsnaam">
           <Input
+            data-help-id="bedrijf-nieuw-naam"
             name="name"
             value={name}
             onChange={(e) => setName(e.target.value)}

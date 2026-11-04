@@ -188,7 +188,7 @@ export function ProductEditor({
         </Button>
       </div>
 
-      <Card>
+      <Card data-help-id="product-basis">
         <CardHeader>
           <CardTitle className="text-base">Basisgegevens</CardTitle>
         </CardHeader>
@@ -220,6 +220,7 @@ export function ProductEditor({
             <Field label="Status">
               <NativeSelect
                 value={status}
+                data-help-id="product-status"
                 onChange={(e) => {
                   setStatus(e.target.value);
                   touch();
@@ -253,6 +254,7 @@ export function ProductEditor({
                 type="number"
                 step="0.01"
                 min="0"
+                data-help-id="product-prijs"
                 value={price}
                 onChange={(e) => {
                   setPrice(e.target.value);
@@ -265,6 +267,7 @@ export function ProductEditor({
               <Input
                 type="number"
                 min="1"
+                data-help-id="product-max-per-bestelling"
                 value={maxQty}
                 onChange={(e) => {
                   setMaxQty(e.target.value);
@@ -281,6 +284,7 @@ export function ProductEditor({
               <Input
                 type="number"
                 min="0"
+                data-help-id="product-levertijd"
                 value={leadTime}
                 onChange={(e) => {
                   setLeadTime(e.target.value);
@@ -289,7 +293,7 @@ export function ProductEditor({
               />
             </Field>
             <div className="space-y-2 pt-1">
-              <label className="flex cursor-pointer items-start gap-2 text-sm">
+              <label className="flex cursor-pointer items-start gap-2 text-sm" data-help-id="product-proef">
                 <input
                   type="checkbox"
                   className="mt-0.5 h-4 w-4"
@@ -306,7 +310,7 @@ export function ProductEditor({
                   </span>
                 </span>
               </label>
-              <label className="flex cursor-pointer items-start gap-2 text-sm">
+              <label className="flex cursor-pointer items-start gap-2 text-sm" data-help-id="product-goedkeuring">
                 <input
                   type="checkbox"
                   className="mt-0.5 h-4 w-4"
@@ -328,7 +332,7 @@ export function ProductEditor({
         </CardContent>
       </Card>
 
-      <Card>
+      <Card data-help-id="product-opties">
         <CardHeader>
           <CardTitle className="flex items-center justify-between text-base">
             Opties &amp; varianten
@@ -386,7 +390,7 @@ export function ProductEditor({
                 );
               })}
               {variantCount > 0 ? (
-                <p className="border-t pt-3 text-xs text-muted-foreground">
+                <p className="border-t pt-3 text-xs text-muted-foreground" data-help-id="product-varianten">
                   <Badge variant="secondary">{variantCount}</Badge> varianten
                   worden automatisch gegenereerd.
                 </p>

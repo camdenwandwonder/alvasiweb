@@ -33,7 +33,7 @@ export default async function CompaniesPage() {
         title="Bedrijven"
         description="Je klantbedrijven en hun gebrande portalen."
         action={
-          <Link href="/admin/companies/new" className={buttonVariants()}>
+          <Link href="/admin/companies/new" className={buttonVariants()} data-help-id="bedrijven-nieuw">
             <Plus className="h-4 w-4" /> Nieuw bedrijf
           </Link>
         }

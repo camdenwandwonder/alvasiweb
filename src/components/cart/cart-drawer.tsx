@@ -30,9 +30,16 @@ export function CartDrawer() {
   return open ? <DrawerBody onClose={() => cart.setDrawerOpen(false)} /> : null;
 }
 
-function DrawerBody({ onClose }: { onClose: () => void }) {
+/** The drawer itself; `demoCheck` replaces the live server check (used by the manual). */
+export function DrawerBody({ onClose, demoCheck }: { onClose: () => void; demoCheck?: CartEvaluation | null }) {
   const cart = useOptionalCart()!;
-  const { check, loading, lineCheck } = useCartCheck(DEFAULT_DELIVERY);
+  const live = useCartCheck(DEFAULT_DELIVERY, !demoCheck);
+  const check = demoCheck ?? live.check;
+  const loading = demoCheck ? false : live.loading;
+  const lineCheck = (productId: string, variantId: string | null) =>
+    demoCheck
+      ? demoCheck.lines.find((l) => l.productId === productId && (l.variantId ?? null) === (variantId ?? null))
+      : live.lineCheck(productId, variantId);
   const total = cartAmount(
     check?.totals.euro ?? cart.subtotal,
     check?.totals.credits ?? cart.creditsSubtotal,
@@ -42,7 +49,7 @@ function DrawerBody({ onClose }: { onClose: () => void }) {
 
   return (
     <Sheet open onOpenChange={(o) => (o ? null : onClose())}>
-      <SheetContent className="flex w-full flex-col p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
+      <SheetContent data-help-id="wagen-paneel" className="flex w-full flex-col p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
         <SheetHeader className="border-b px-5 py-4">
           <SheetTitle>
             {cart.forName ? `Winkelwagen van ${cart.forName}` : "Winkelwagen"}
@@ -96,7 +103,7 @@ function DrawerBody({ onClose }: { onClose: () => void }) {
                 {total}
               </span>
             </div>
-            <Link href="/cart" onClick={onClose} className={cn("w-full", buttonVariants({ size: "lg" }))}>
+            <Link data-help-id="wagen-afronden" href="/cart" onClick={onClose} className={cn("w-full", buttonVariants({ size: "lg" }))}>
               Bestelling afronden
             </Link>
             <button

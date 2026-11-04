@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run handleiding:check && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "handleiding:opnames": "node scripts/handleiding/opnames.mjs",
+    "handleiding:fotos": "node scripts/handleiding/voorbeeldfotos.mjs",
+    "handleiding:check": "tsx scripts/handleiding/check.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -37,7 +40,10 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "minisearch": "7.1.2",
+    "playwright": "1.52.0",
     "tailwindcss": "^4",
+    "tsx": "4.19.4",
     "typescript": "^5"
   }
 }

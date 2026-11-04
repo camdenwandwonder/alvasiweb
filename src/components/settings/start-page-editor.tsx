@@ -54,6 +54,7 @@ export function StartPageEditor({
         }}
       >
         <SettingsBlock
+          helpId="startpagina-welkom"
           title="Welkomsttekst"
           description="Staat onder de begroeting op de startpagina van managers en leidinggevenden."
         >
@@ -80,6 +81,7 @@ export function StartPageEditor({
         </SettingsBlock>
 
         <SettingsBlock
+          helpId="startpagina-mededeling"
           title="Mededeling in de winkel"
           description="Een korte melding bovenaan de winkel, bijvoorbeeld een deadline. Laat leeg om niets te tonen."
         >
@@ -153,6 +155,7 @@ function StartImages({ companyId, images }: { companyId: string; images: { id: s
 
   return (
     <SettingsBlock
+      helpId="startpagina-beelden"
       title="Sfeerbeelden"
       description="Wisselende foto's bovenaan de startpagina. Wijzigingen gelden meteen."
     >

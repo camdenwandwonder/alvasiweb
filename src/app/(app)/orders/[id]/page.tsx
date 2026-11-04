@@ -271,7 +271,7 @@ export default async function OrderDetailPage({
                         </a>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2" data-help-id="bestellingen-proef">
                       <StatusBadge tone={ps.tone}>{ps.label}</StatusBadge>
                       {p.status === "pending" ? (
                         <>

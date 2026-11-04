@@ -26,6 +26,7 @@ import { CartLine, SavedList } from "@/components/cart/cart-line";
 import { BudgetSummary } from "@/components/cart/cart-drawer";
 import { cartAmount } from "@/components/cart/cart-format";
 import { useCartCheck } from "@/components/cart/use-cart-check";
+import type { CartEvaluation } from "@/lib/cart/types";
 import { RecipientSwitch, type RecipientOption } from "@/components/shop/recipient-switch";
 import { NativeSelect } from "@/components/primitives";
 import type { OrderPrefs } from "@/lib/company-prefs";
@@ -50,6 +51,7 @@ export function CartClient({
   recipient,
   people,
   prefs,
+  demoCheck,
 }: {
   addresses: DeliveryAddress[];
   me: string;
@@ -58,6 +60,8 @@ export function CartClient({
   people: RecipientOption[] | null;
   /** Order reference and cost centre settings of the company. */
   prefs: OrderPrefs;
+  /** Replaces the live server check; only the manual's capture mode uses this. */
+  demoCheck?: CartEvaluation | null;
 }) {
   const cart = useCart();
   const router = useRouter();
@@ -78,10 +82,20 @@ export function CartClient({
   );
   const reasonRef = useRef<HTMLTextAreaElement>(null);
 
-  const { check, error, loading, lineCheck } = useCartCheck({
-    addressId: isCustom ? null : selection,
-    custom: isCustom,
-  });
+  const live = useCartCheck(
+    {
+      addressId: isCustom ? null : selection,
+      custom: isCustom,
+    },
+    !demoCheck,
+  );
+  const check = demoCheck ?? live.check;
+  const error = demoCheck ? null : live.error;
+  const loading = demoCheck ? false : live.loading;
+  const lineCheck = (productId: string, variantId: string | null) =>
+    demoCheck
+      ? demoCheck.lines.find((l) => l.productId === productId && (l.variantId ?? null) === (variantId ?? null))
+      : live.lineCheck(productId, variantId);
   const unavailable = check?.lines.filter((l) => !l.available) ?? [];
   const customIncomplete = isCustom && (!ship.address.trim() || !ship.city.trim());
   const isRequest = !!check?.approval.required;
@@ -213,7 +227,7 @@ export function CartClient({
         <div className="space-y-5">
           {forBlock}
 
-          <Section icon={ShoppingCart} title={`Producten (${cart.count})`}>
+          <Section icon={ShoppingCart} title={`Producten (${cart.count})`} helpId="afronden-producten">
             <ul className="divide-y">
               {cart.items.map((i, idx) => (
                 <CartLine
@@ -228,7 +242,7 @@ export function CartClient({
             <SavedList />
           </Section>
 
-          <Section icon={MapPin} title="Levering">
+          <Section icon={MapPin} title="Levering" helpId="afronden-adres">
             <div role="radiogroup" aria-label="Leveradres" className="grid gap-2 sm:grid-cols-2">
               {addresses.map((a) => (
                 <AddressCard
@@ -240,6 +254,7 @@ export function CartClient({
                 />
               ))}
               <AddressCard
+                helpId="afronden-ander-adres"
                 selected={isCustom}
                 onSelect={() => setSelection(CUSTOM)}
                 title="Ander adres"
@@ -259,7 +274,7 @@ export function CartClient({
           </Section>
 
           {prefs.reference !== "off" || prefs.costCenter !== "off" ? (
-            <Section icon={Hash} title="Bestelgegevens">
+            <Section icon={Hash} title="Bestelgegevens" helpId="afronden-referentie">
               <div className="grid gap-3 sm:grid-cols-2">
                 {prefs.reference !== "off" ? (
                   <div>
@@ -305,7 +320,7 @@ export function CartClient({
             </Section>
           ) : null}
 
-          <Section icon={PenLine} title="Opmerking" optional>
+          <Section icon={PenLine} title="Opmerking" optional helpId="afronden-opmerking">
             <Textarea
               value={note}
               onChange={(e) => setNote(e.target.value)}
@@ -317,7 +332,7 @@ export function CartClient({
         </div>
 
         {/* Overzicht */}
-        <aside className="space-y-4 rounded-xl border bg-card p-5 lg:sticky lg:top-20">
+        <aside data-help-id="afronden-overzicht" className="space-y-4 rounded-xl border bg-card p-5 lg:sticky lg:top-20">
           <h2 className="text-base font-semibold">Overzicht</h2>
           <div className="flex items-baseline justify-between">
             <span className="text-sm text-muted-foreground">
@@ -356,7 +371,7 @@ export function CartClient({
           ) : null}
 
           {check?.reasonRequired ? (
-            <div>
+            <div data-help-id="afronden-reden">
               <label htmlFor="reden" className="mb-1.5 block text-sm font-medium">
                 Waarom heb je meer nodig dan je budget?
               </label>
@@ -395,6 +410,7 @@ export function CartClient({
           ) : null}
 
           <Button
+            data-help-id="afronden-plaatsen"
             size="lg"
             className="hidden w-full lg:inline-flex"
             onClick={submit}
@@ -428,15 +444,17 @@ function Section({
   icon: Icon,
   title,
   optional,
+  helpId,
   children,
 }: {
   icon: typeof MapPin;
   title: string;
   optional?: boolean;
+  helpId?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border bg-card p-5">
+    <section data-help-id={helpId} className="rounded-xl border bg-card p-5">
       <h2 className="mb-3 flex items-center gap-2 text-base font-semibold">
         <Icon className="h-4 w-4 text-muted-foreground" />
         {title}
@@ -453,16 +471,19 @@ function AddressCard({
   title,
   lines,
   warn,
+  helpId,
 }: {
   selected: boolean;
   onSelect: () => void;
   title: string;
   lines: (string | null)[];
   warn?: boolean;
+  helpId?: string;
 }) {
   return (
     <button
       type="button"
+      data-help-id={helpId}
       role="radio"
       aria-checked={selected}
       onClick={onSelect}

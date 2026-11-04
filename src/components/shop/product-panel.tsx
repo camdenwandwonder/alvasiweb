@@ -104,7 +104,7 @@ export function ProductPanel({
 
   return (
     <Sheet open onOpenChange={(o) => (o ? null : onClose())}>
-      <SheetContent className="flex w-full flex-col p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
+      <SheetContent data-help-id="winkel-paneel" className="flex w-full flex-col p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
         <SheetHeader className="sr-only">
           <SheetTitle>{p.name}</SheetTitle>
           <SheetDescription>Productdetails en bestellen</SheetDescription>
@@ -217,6 +217,7 @@ export function ProductPanel({
                       {p.sizeChart ? (
                         <button
                           type="button"
+                          data-help-id="winkel-paneel-maattabel"
                           onClick={() => setChart(!chart)}
                           className="flex items-center gap-1 text-sm text-[var(--brand)] hover:underline"
                         >
@@ -224,7 +225,7 @@ export function ProductPanel({
                         </button>
                       ) : null}
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div data-help-id="winkel-paneel-maat" className="flex flex-wrap gap-2">
                       {p.sizes.map((s) => {
                         const ok = exists(s, color);
                         return (
@@ -293,7 +294,7 @@ export function ProductPanel({
 
                 {canOrder || preview ? (
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center rounded-lg border">
+                    <div data-help-id="winkel-paneel-aantal" className="flex items-center rounded-lg border">
                       <button
                         type="button"
                         aria-label="Minder"
@@ -375,6 +376,7 @@ export function ProductPanel({
               </Button>
             ) : null}
             <Button
+              data-help-id="winkel-paneel-toevoegen"
               className="ml-auto min-w-44"
               disabled={!ready}
               onClick={() => {

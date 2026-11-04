@@ -172,7 +172,7 @@ export default async function OrderPlacedPage({ params }: { params: Promise<{ id
         {closed ? null : (
           <div className="mt-6">
             <p className="mb-2 text-sm text-muted-foreground">Wat er nu gebeurt</p>
-            <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <ol data-help-id="bevestiging-stappen" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {steps.map((s, i) => {
                 const done = i < step || (i === 0 && !pending);
                 const current = i === step;

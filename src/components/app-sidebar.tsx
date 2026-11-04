@@ -21,6 +21,7 @@ import {
   Eye,
   Plug,
   LogOut,
+  CircleHelp,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -40,6 +41,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useCartCount } from "@/components/cart";
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  help: CircleHelp,
   dashboard: LayoutDashboard,
   companies: Building2,
   catalog: Package,
@@ -87,6 +89,7 @@ export function AppSidebar({
   userName,
   userEmail,
   accountHref,
+  activePath,
 }: {
   brandName: string;
   subtitle: string;
@@ -95,8 +98,10 @@ export function AppSidebar({
   userName: string;
   userEmail: string;
   accountHref: string;
+  activePath?: string;
 }) {
-  const pathname = usePathname();
+  const realPathname = usePathname();
+  const pathname = activePath ?? realPathname;
   const router = useRouter();
   const cartCount = useCartCount();
 

@@ -129,7 +129,7 @@ export function JamesproSettings({
   return (
     <div className="space-y-6">
       {/* Connection */}
-      <Card>
+      <Card data-help-id="integraties-sleutel">
         <CardHeader>
           <CardTitle className="text-base">JamesPRO-verbinding</CardTitle>
         </CardHeader>
@@ -197,7 +197,7 @@ export function JamesproSettings({
 
       {/* Manual test */}
       {integration.connected ? (
-        <Card>
+        <Card data-help-id="integraties-test">
           <CardHeader>
             <CardTitle className="text-base">Test met een bestelling</CardTitle>
           </CardHeader>
@@ -241,7 +241,7 @@ export function JamesproSettings({
 
       {/* Settings + templates */}
       <form action={saveJamesproSettings}>
-        <Card>
+        <Card data-help-id="integraties-sjablonen">
           <CardHeader>
             <CardTitle className="text-base">Instellingen</CardTitle>
           </CardHeader>

@@ -99,6 +99,7 @@ export function ImageUploader({
       ) : (
         <button
           type="button"
+          data-help-id="uploader-kies-bestand"
           onClick={() => inputRef.current?.click()}
           onDragOver={(e) => {
             e.preventDefault();

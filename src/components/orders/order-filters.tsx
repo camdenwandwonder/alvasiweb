@@ -81,6 +81,7 @@ export function OrderFilters({
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            data-help-id="bestellingen-zoek"
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             placeholder={
@@ -112,13 +113,13 @@ export function OrderFilters({
           <FilterSelect label="Bedrijf" options={o.companies} value={query.bedrijf} onChange={(bedrijf) => go({ bedrijf, medewerker: [], functie: [], product: [] })} />
         ) : null}
         {!own ? (
-          <FilterSelect label="Medewerker" options={o.people} value={query.medewerker} onChange={(medewerker) => go({ medewerker })} searchable />
+          <FilterSelect helpId="bestellingen-filter-medewerker" label="Medewerker" options={o.people} value={query.medewerker} onChange={(medewerker) => go({ medewerker })} searchable />
         ) : null}
         {!own && o.roles.length ? (
-          <FilterSelect label="Functie" options={o.roles} value={query.functie} onChange={(functie) => go({ functie })} />
+          <FilterSelect helpId="bestellingen-filter-functie" label="Functie" options={o.roles} value={query.functie} onChange={(functie) => go({ functie })} />
         ) : null}
         {o.products.length ? (
-          <FilterSelect label="Product" options={o.products} value={query.product} onChange={(product) => go({ product })} searchable />
+          <FilterSelect helpId="bestellingen-filter-product" label="Product" options={o.products} value={query.product} onChange={(product) => go({ product })} searchable />
         ) : null}
         {o.categories.length > 1 ? (
           <FilterSelect label="Categorie" options={o.categories} value={query.categorie} onChange={(categorie) => go({ categorie })} />
@@ -146,6 +147,7 @@ function PeriodPicker({ query, go }: { query: OrderQuery; go: Go }) {
       <div className="relative">
         <CalendarDays className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <NativeSelect
+          data-help-id="bestellingen-periode"
           value={query.periode}
           onChange={(e) => go({ periode: e.target.value as PeriodKey })}
           className="h-9 w-52 pl-9 font-medium"
@@ -219,6 +221,7 @@ function MoreFilters({
       trigger={({ open, toggle: t }) => (
         <button
           type="button"
+          data-help-id="bestellingen-meer-filters"
           onClick={t}
           aria-expanded={open}
           className={cn(

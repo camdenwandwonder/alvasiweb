@@ -56,6 +56,7 @@ export function AllowanceChip({
         trigger={({ toggle, open }) => (
           <button
             type="button"
+            data-help-id="kop-budget"
             onClick={toggle}
             aria-expanded={open}
             aria-label={`${forName ? `${forName}: ` : ""}${label}. Details bekijken`}

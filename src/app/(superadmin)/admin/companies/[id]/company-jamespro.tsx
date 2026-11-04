@@ -62,7 +62,7 @@ export function CompanyJamespro({
   }
 
   return (
-    <Card>
+    <Card data-help-id="bedrijf-jamespro">
       <CardHeader>
         <CardTitle className="text-base">JamesPRO-relatie</CardTitle>
       </CardHeader>

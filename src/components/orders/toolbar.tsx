@@ -51,7 +51,7 @@ export function SavedViews({
       align="right"
       className="w-80 p-2"
       trigger={({ toggle }) => (
-        <Button variant="outline" onClick={toggle}>
+        <Button variant="outline" data-help-id="bestellingen-weergaven" onClick={toggle}>
           <Bookmark className="h-4 w-4" /> Weergaven
           <ChevronDown className="h-3.5 w-3.5 opacity-60" />
         </Button>
@@ -146,7 +146,7 @@ export function ExportMenu({
       align="right"
       className="w-80 p-2"
       trigger={({ toggle }) => (
-        <Button variant="outline" onClick={toggle}>
+        <Button variant="outline" data-help-id="bestellingen-exporteren" onClick={toggle}>
           <Download className="h-4 w-4" /> Exporteren
           <ChevronDown className="h-3.5 w-3.5 opacity-60" />
         </Button>

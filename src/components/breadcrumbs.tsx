@@ -35,6 +35,13 @@ const LABELS: Record<string, string> = {
   leveradressen: "Leveradressen",
   wijzigingen: "Wijzigingen",
   profile: "Mijn profiel",
+  handleiding: "Handleiding",
+  sop: "Hoe doe ik",
+  pagina: "Pagina",
+  sectie: "Hoe doe ik",
+  begrippen: "Begrippen",
+  problemen: "Problemen",
+  afdrukken: "Afdrukken",
 };
 
 function labelFor(seg: string) {
@@ -44,8 +51,9 @@ function labelFor(seg: string) {
   return seg.charAt(0).toUpperCase() + seg.slice(1);
 }
 
-export function Breadcrumbs() {
-  const pathname = usePathname();
+export function Breadcrumbs({ path }: { path?: string } = {}) {
+  const realPathname = usePathname();
+  const pathname = path ?? realPathname;
   const segments = pathname.split("/").filter(Boolean);
   if (segments.length === 0) return null;
 
