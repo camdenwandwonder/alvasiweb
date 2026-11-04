@@ -37,6 +37,7 @@ const NAV: Record<Rol, SidebarNavItem[]> = {
     { href: "/admin/reports", label: "Rapportages", icon: "reports", group: "Systeem" },
     { href: "/admin/integrations", label: "Integraties", icon: "integrations", group: "Systeem" },
     { href: "/admin/config", label: "Configuratie", icon: "settings", group: "Systeem" },
+    { href: "/admin/team", label: "Alvasi-team", icon: "people", group: "Systeem" },
     { href: "/admin/handleiding", label: "Handleiding", icon: "help", group: "Systeem" },
   ],
 };

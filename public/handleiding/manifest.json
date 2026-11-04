@@ -1,6 +1,6 @@
 {
-  "gemaaktOp": "2026-11-04T11:23:13.955Z",
-  "commit": "fc2b52a",
+  "gemaaktOp": "2026-11-04T13:01:00.798Z",
+  "commit": "f634a0f",
   "opnames": {
     "mw-login#login-formulier": {
       "bestand": "/handleiding/opnames/mw-login__login-formulier.png",
@@ -2076,6 +2076,56 @@
     },
     "sa-account#": {
       "bestand": "/handleiding/opnames/sa-account.png",
+      "breedte": 1280,
+      "hoogte": 800,
+      "markering": null
+    },
+    "sa-team#team-toevoegen": {
+      "bestand": "/handleiding/opnames/sa-team__team-toevoegen.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.5315673828125,
+        "y": 0.4,
+        "w": 0.3059326171875,
+        "h": 0.2
+      }
+    },
+    "sa-team-formulier#team-formulier": {
+      "bestand": "/handleiding/opnames/sa-team-formulier__team-formulier.png",
+      "breedte": 640,
+      "hoogte": 503,
+      "markering": {
+        "x": 0.15,
+        "y": 0.07952286282306163,
+        "w": 0.7,
+        "h": 0.8409542743538767
+      }
+    },
+    "sa-team#team-rij": {
+      "bestand": "/handleiding/opnames/sa-team__team-rij.png",
+      "breedte": 974,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.04106776180698152,
+        "y": 0.3613636363636364,
+        "w": 0.917864476386037,
+        "h": 0.2772727272727273
+      }
+    },
+    "sa-team#team-acties": {
+      "bestand": "/handleiding/opnames/sa-team__team-acties.png",
+      "breedte": 640,
+      "hoogte": 220,
+      "markering": {
+        "x": 0.1818603515625,
+        "y": 0.41818181818181815,
+        "w": 0.636279296875,
+        "h": 0.16363636363636364
+      }
+    },
+    "sa-team#": {
+      "bestand": "/handleiding/opnames/sa-team.png",
       "breedte": 1280,
       "hoogte": 800,
       "markering": null

@@ -22,6 +22,7 @@ import { CategoryDetailView } from "@/app/(superadmin)/admin/config/categories/[
 import { ReportsView } from "@/app/(superadmin)/admin/reports/reports-view";
 import { JamesproSettings } from "@/app/(superadmin)/admin/integrations/jamespro-settings";
 import { AdminAccountView } from "@/app/(superadmin)/admin/account/account-view";
+import { TeamView } from "@/app/(superadmin)/admin/team/team-view";
 import type { OpnameView } from "./types";
 import { BEDRIJF } from "./voorbeeldbedrijf";
 import {
@@ -51,6 +52,7 @@ import {
   OVERVIEW_ORDERS,
   REPORT_ROWS,
   TEST_ORDERS,
+  TEAM,
 } from "./fixtures-superadmin";
 
 const admin = (
@@ -269,6 +271,12 @@ export const views: Record<string, OpnameView> = {
     </div>
   )),
 
+  "sa-team": admin("De pagina Alvasi-team met drie collega's", "/admin/team", () => (
+    <TeamView members={TEAM} meId={TEAM[0]!.id} />
+  )),
+  "sa-team-formulier": admin("Het formulier Collega toevoegen, ingevuld", "/admin/team", () => (
+    <TeamView members={TEAM} meId={TEAM[0]!.id} demo />
+  )),
   "sa-account": admin("Het Alvasi-account", "/admin/account", () => (
     <AdminAccountView name="Alvasi beheer" email="beheer@alvasi.nl" />
   )),

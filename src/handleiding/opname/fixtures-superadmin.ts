@@ -374,3 +374,12 @@ export const NEW_PRODUCT_COMPANIES = [
   { id: BEDRIJF.id, name: BEDRIJF.name },
   { id: TWEEDE_BEDRIJF.id, name: TWEEDE_BEDRIJF.name },
 ];
+
+import type { TeamMember } from "@/lib/team-actions";
+
+/** The Alvasi team for the manual: three fictitious colleagues. */
+export const TEAM: TeamMember[] = [
+  { id: "00000009-0000-4000-8000-000000000001", full_name: "Alvasi beheer", email: "beheer@alvasi.nl", status: "active", created_at: "2026-06-18T10:00:00.000Z" },
+  { id: "00000009-0000-4000-8000-000000000002", full_name: "Noor Hendriks", email: "noor@alvasi.nl", status: "active", created_at: "2026-09-02T10:00:00.000Z" },
+  { id: "00000009-0000-4000-8000-000000000003", full_name: "Tim Dekker", email: "tim@alvasi.nl", status: "disabled", created_at: "2026-07-15T10:00:00.000Z" },
+];

@@ -108,11 +108,11 @@ export const sops: Sop[] = [
         tekst: "Klik op **Uitloggen** als je klaar bent, zeker op een gedeelde computer.",
         opname: { view: "sa-account", helpId: "account-uitloggen", alt: "De knop Uitloggen onder de gegevens" },
       },
-      { tekst: "Je wachtwoord wijzigen kan nu niet vanuit dit scherm. Vraag het aan de beheerder van het systeem; die stelt een nieuw wachtwoord in." },
+      { tekst: "Je wachtwoord wijzigen doe je op **Alvasi-team**: klik bij je eigen naam op **Wachtwoord**." },
     ],
     resultaat: "Je weet met welk account je werkt en je bent veilig uitgelogd.",
     alsHetMisgaat: [
-      { probleem: "Je bent je wachtwoord kwijt.", oplossing: "Neem contact op met de beheerder van het systeem; de inlogpagina heeft geen eigen herstelknop." },
+      { probleem: "Je bent je wachtwoord kwijt.", oplossing: "Vraag een collega van het Alvasi-team om via **Alvasi-team** een nieuw wachtwoord voor je in te stellen; de inlogpagina heeft geen eigen herstelknop." },
     ],
     bedoelingen: [
       "uitloggen",

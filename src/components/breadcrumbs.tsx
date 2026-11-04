@@ -13,6 +13,7 @@ const LABELS: Record<string, string> = {
   options: "Opties & maten",
   orders: "Bestellingen",
   bestellingen: "Bestellingen",
+  team: "Alvasi-team",
   "bestelling-geplaatst": "Bestelling geplaatst",
   reports: "Rapportages",
   account: "Account",
