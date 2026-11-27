@@ -13,7 +13,8 @@ type OrderRow = {
   total: number;
   credit_total: number | null;
   created_at: string;
-  ordered_by: string;
+  ordered_by: string | null;
+  ordered_by_name: string | null;
   is_request: boolean;
   request_reason: string | null;
   items: { quantity: number; product_name: string; variant_label: string | null }[];
@@ -28,7 +29,7 @@ export default async function ApprovalsPage() {
     supabase
       .from("orders")
       .select(
-        "id, order_number, total, credit_total, created_at, ordered_by, is_request, request_reason, items:order_items(quantity, product_name, variant_label)",
+        "id, order_number, total, credit_total, created_at, ordered_by, ordered_by_name, is_request, request_reason, items:order_items(quantity, product_name, variant_label)",
       )
       .eq("company_id", user.companyId)
       .eq("status", "pending_approval")
@@ -52,7 +53,7 @@ export default async function ApprovalsPage() {
   const names = new Map<string, string>();
   const ids = [
     ...new Set([
-      ...orders.map((o) => o.ordered_by),
+      ...orders.flatMap((o) => (o.ordered_by ? [o.ordered_by] : [])),
       ...pendingRequests.map((r) => r.user_id as string),
     ]),
   ];
@@ -68,7 +69,7 @@ export default async function ApprovalsPage() {
   const orderRows: ApprovalOrder[] = orders.map((o) => ({
     id: o.id,
     order_number: o.order_number,
-    name: names.get(o.ordered_by) ?? "Teamlid",
+    name: (o.ordered_by ? names.get(o.ordered_by) : null) ?? o.ordered_by_name ?? "Teamlid",
     total: Number(o.total),
     credit_total: Number(o.credit_total ?? 0),
     created_at: o.created_at,

@@ -128,7 +128,7 @@ export async function GET(request: Request) {
           { header: "Referentie", kind: "text", width: 18 },
           { header: "Kostenplaats", kind: "text", width: 18 },
         ];
-        const emails = own ? new Map<string, string>() : await emailsFor(rows.map((r) => r.ordered_by));
+        const emails = own ? new Map<string, string>() : await emailsFor(rows.flatMap((r) => (r.ordered_by ? [r.ordered_by] : [])));
         const placedBy = await placedByNames(rows);
         sheet = {
           columns,
@@ -137,7 +137,7 @@ export async function GET(request: Request) {
             dateTime(o.created_at),
             ...(admin ? [o.company ?? ""] : []),
             o.name,
-            ...(!own ? [emails.get(o.ordered_by) ?? ""] : []),
+            ...(!own ? [(o.ordered_by ? emails.get(o.ordered_by) : null) ?? ""] : []),
             o.role_name ?? "",
             statusLabel(o.status),
             o.quantity,

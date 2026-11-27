@@ -103,7 +103,7 @@ export async function processOrderSync(
     const { data: order } = await admin
       .from("orders")
       .select(
-        "id, order_number, total, created_at, note, request_reason, ordered_by, ship_to_name, ship_to_address, ship_to_postal, ship_to_city, company:companies(name, jamespro_company_id, jamespro_contact_id), items:order_items(product_name, variant_label, quantity, line_total)",
+        "id, order_number, total, created_at, note, request_reason, ordered_by, ordered_by_name, ship_to_name, ship_to_address, ship_to_postal, ship_to_city, company:companies(name, jamespro_company_id, jamespro_contact_id), items:order_items(product_name, variant_label, quantity, line_total)",
       )
       .eq("id", orderId)
       .maybeSingle();
@@ -126,17 +126,19 @@ export async function processOrderSync(
       return { ok: false, error };
     }
 
-    const { data: orderer } = await admin
-      .from("profiles")
-      .select("full_name, email")
-      .eq("id", order.ordered_by)
-      .maybeSingle();
+    const { data: orderer } = order.ordered_by
+      ? await admin
+          .from("profiles")
+          .select("full_name, email")
+          .eq("id", order.ordered_by)
+          .maybeSingle()
+      : { data: null };
 
     const tokens = buildOrderTokens({
       orderId: order.id,
       orderNumber: order.order_number,
       companyName: company.name,
-      orderedBy: orderer?.full_name ?? orderer?.email ?? "Onbekend",
+      orderedBy: orderer?.full_name ?? orderer?.email ?? order.ordered_by_name ?? "Onbekend",
       total: Number(order.total ?? 0),
       createdAt: order.created_at,
       items: (order.items ?? []) as never,

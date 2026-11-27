@@ -24,7 +24,7 @@ export type OrderRow = {
   total: number;
   credit_total: number;
   created_at: string;
-  ordered_by: string;
+  ordered_by: string | null;
   name: string;
   role_name: string | null;
   company: string | null;
@@ -40,6 +40,8 @@ export type OrderRow = {
 
 export type PersonRow = {
   id: string;
+  /** The account no longer exists; the orders keep the captured name. */
+  removed?: boolean;
   name: string;
   email: string | null;
   role_name: string | null;
@@ -166,7 +168,7 @@ type RawOrder = {
   total: number | null;
   credit_total: number | null;
   created_at: string;
-  ordered_by: string;
+  ordered_by: string | null;
   ordered_by_name: string | null;
   role_name: string | null;
   ship_to_address: string | null;
@@ -239,7 +241,7 @@ export async function fetchPeople(f: ReturnType<typeof filterObject>) {
   const { data, error } = await supabase.rpc("order_by_person", { f });
   if (error) throw new Error(error.message);
   return (data ?? []) as {
-    user_id: string;
+    user_id: string | null;
     name: string | null;
     role_name: string | null;
     company_id: string | null;
@@ -264,7 +266,7 @@ export async function fetchProducts(f: ReturnType<typeof filterObject>): Promise
     quantity: number;
     value: number;
     credits: number;
-    buyers: { user_id: string; name: string | null; qty: number }[] | null;
+    buyers: { user_id: string | null; name: string | null; qty: number }[] | null;
   }[]) {
     const key = r.product_id ?? `naam:${r.product_name}`;
     const g =
@@ -285,7 +287,7 @@ export async function fetchProducts(f: ReturnType<typeof filterObject>): Promise
     g.variants.push({
       label: r.variant_label,
       quantity: num(r.quantity),
-      buyers: (r.buyers ?? []).map((b) => ({ id: b.user_id, name: b.name ?? "Onbekend", qty: num(b.qty) })),
+      buyers: (r.buyers ?? []).map((b) => ({ id: b.user_id ?? `verwijderd:${b.name ?? ""}`, name: b.name ?? "Onbekend", qty: num(b.qty) })),
     });
     groups.set(key, g);
   }
@@ -354,7 +356,8 @@ export async function loadOverview(scope: OverviewScope, q: OrderQuery): Promise
   if (view.kind === "people") {
     const companyName = new Map(options.companies.map((c) => [c.id, c.name]));
     people = view.p.map((r) => ({
-      id: r.user_id,
+      id: r.user_id ?? `verwijderd:${r.name ?? ""}`,
+      removed: !r.user_id,
       name: r.name ?? "Onbekend",
       email: null,
       role_name: r.role_name,
@@ -389,6 +392,7 @@ export async function loadOverview(scope: OverviewScope, q: OrderQuery): Promise
         if (userFilter.size && !userFilter.has(p.id as string)) continue;
         people.push({
           id: p.id as string,
+          removed: false,
           name: (p.full_name as string | null) || (p.email as string | null) || "Onbekend",
           email: (p.email as string | null) ?? null,
           role_name: role?.name ?? null,

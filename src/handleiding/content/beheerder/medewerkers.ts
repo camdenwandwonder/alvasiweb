@@ -63,7 +63,7 @@ export const sops: Sop[] = [
     route: "/personeel",
     titel: "Een medewerker bewerken, deactiveren of verwijderen",
     watEnWaarom:
-      "Op de kaart van een medewerker wijzig je zijn gegevens, functie en wachtwoord. Gaat iemand uit dienst, dan deactiveer je hem: hij kan niet meer inloggen, maar zijn bestellingen blijven bewaard. Verwijderen kan alleen zonder bestellingen.",
+      "Op de kaart van een medewerker wijzig je zijn gegevens, functie en wachtwoord. Gaat iemand uit dienst, dan deactiveer je hem: hij kan niet meer inloggen en je kunt hem later weer activeren. Verwijderen is definitief. Zijn eerdere bestellingen blijven ook dan bewaard, onder zijn naam en functie van toen.",
     voorafNodig: ["Het recht \"Kan medewerkers bewerken\"; voor verwijderen \"Kan medewerkers verwijderen\"."],
     stappen: [
       { ...ALVASI_PERSONEEL },
@@ -81,12 +81,13 @@ export const sops: Sop[] = [
         opname: { view: "bh-personeel-persoon", helpId: "persoon-account", alt: "Het blok Account met de knoppen Bewerken, Wachtwoord, Deactiveren en Verwijderen" },
       },
       {
-        tekst: "Alleen als de medewerker nooit bestelde: klik op **Verwijderen** en bevestig.",
+        tekst: "Wil je het account helemaal weghalen? Klik op **Verwijderen** en bevestig. Dit kan niet ongedaan worden gemaakt.",
       },
     ],
     resultaat: "De wijziging is direct zichtbaar in de lijst. Een gedeactiveerde medewerker staat onder het filter Gedeactiveerd en kan weer worden geactiveerd.",
     alsHetMisgaat: [
-      { probleem: "Verwijderen wordt geweigerd.", oplossing: "De medewerker heeft bestellingen. Deactiveer hem in plaats van verwijderen." },
+      { probleem: "Je twijfelt of iemand terugkomt.", oplossing: "Deactiveer in plaats van verwijderen. Dan kun je hem later met één klik weer activeren." },
+      { probleem: "Je zoekt de bestellingen van een verwijderde medewerker.", oplossing: "Ze staan nog in Bestellingen. Zoek op zijn naam; per medewerker staat hij als Verwijderd." },
       { probleem: "Je kunt je eigen functie niet wijzigen.", oplossing: "Dat is bewust, zodat je jezelf niet buitensluit. Vraag een andere beheerder." },
     ],
     gerelateerd: ["bh-medewerker-toevoegen", "bh-medewerkers-bulk"],
@@ -96,6 +97,8 @@ export const sops: Sop[] = [
       "iemand uit dienst",
       "medewerker deactiveren",
       "account verwijderen",
+      "medewerker verwijderen met bestellingen",
+      "gebruiker definitief weghalen",
       "functie van een medewerker wijzigen",
       "e-mailadres van collega aanpassen",
       "collega kan niet inloggen",
@@ -265,9 +268,9 @@ export const sops: Sop[] = [
     sectie: "personeel",
     pagina: PAGINA,
     route: "/personeel",
-    titel: "Meerdere medewerkers tegelijk een functie geven of deactiveren",
+    titel: "Meerdere medewerkers tegelijk een functie geven, deactiveren of verwijderen",
     watEnWaarom:
-      "Verandert er iets voor een hele groep, dan hoef je niet elke kaart te openen. Selecteer de medewerkers en pas de functie of de status in één keer aan.",
+      "Verandert er iets voor een hele groep, dan hoef je niet elke kaart te openen. Selecteer de medewerkers en pas de functie of de status in één keer aan, of verwijder ze allemaal tegelijk.",
     stappen: [
       { ...ALVASI_PERSONEEL },
       {
@@ -277,6 +280,9 @@ export const sops: Sop[] = [
       {
         tekst: "Kies in de balk **Functie wijzigen naar…** en klik op **Toepassen**, of klik op **Deactiveren** of **Activeren**.",
       },
+      {
+        tekst: "Wil je ze definitief weghalen? Klik op **Verwijderen**. Je ziet wie er weggaat en hoeveel bestellingen ieder heeft. Bevestig met **Verwijderen**.",
+      },
     ],
     resultaat: "Alle geselecteerde medewerkers zijn aangepast; de balk verdwijnt.",
     gerelateerd: ["bh-medewerker-bewerken"],
@@ -284,6 +290,8 @@ export const sops: Sop[] = [
       "meerdere medewerkers tegelijk aanpassen",
       "hele groep een andere functie geven",
       "meerdere accounts deactiveren",
+      "meerdere medewerkers verwijderen",
+      "oud personeel opruimen",
       "bulk wijzigen personeel",
       "team verplaatsen naar andere functie",
     ],

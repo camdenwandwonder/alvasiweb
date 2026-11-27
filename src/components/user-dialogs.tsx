@@ -409,7 +409,8 @@ export function DeleteUserDialog({
           <DialogTitle>Medewerker verwijderen?</DialogTitle>
           <DialogDescription>
             {user.full_name || user.email} wordt definitief verwijderd en kan
-            niet meer inloggen. Dit kan niet ongedaan worden gemaakt.
+            niet meer inloggen. Eerdere bestellingen blijven bewaard onder
+            deze naam. Dit kan niet ongedaan worden gemaakt.
           </DialogDescription>
         </DialogHeader>
         <FormError error={error} />

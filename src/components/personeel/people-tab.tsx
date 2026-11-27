@@ -2,13 +2,21 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
-import { ChevronRight, Loader2, Search, Users } from "lucide-react";
+import { ChevronRight, Loader2, Search, Trash2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, StatusBadge } from "@/components/primitives";
 import { cn } from "@/lib/utils";
 import { formatAmount } from "@/lib/ordering";
-import { bulkPeople } from "@/lib/personeel/actions";
+import { bulkDeletePeople, bulkPeople } from "@/lib/personeel/actions";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import type { PersoneelData, PPerson } from "@/lib/personeel/data";
 import {
   budgetUse,
@@ -150,6 +158,7 @@ export function PeopleTab({
         <BulkBar
           data={data}
           ids={[...selected]}
+          canRemove={perms.remove}
           onDone={() => setSelected(new Set())}
         />
       ) : null}
@@ -297,10 +306,12 @@ function BudgetCell({ data, person }: { data: PersoneelData; person: PPerson }) 
 function BulkBar({
   data,
   ids,
+  canRemove,
   onDone,
 }: {
   data: PersoneelData;
   ids: string[];
+  canRemove: boolean;
   onDone: () => void;
 }) {
   const [roleId, setRoleId] = useState("");
@@ -351,10 +362,95 @@ function BulkBar({
       >
         Activeren
       </Button>
+      {canRemove ? <BulkDelete data={data} ids={ids} disabled={pending} onDone={onDone} /> : null}
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
       <Button size="sm" variant="ghost" className="ml-auto" onClick={onDone}>
         Selectie wissen
       </Button>
     </div>
+  );
+}
+
+function BulkDelete({
+  data,
+  ids,
+  disabled,
+  onDone,
+}: {
+  data: PersoneelData;
+  ids: string[];
+  disabled: boolean;
+  onDone: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [pending, start] = useTransition();
+  const people = data.people.filter((p) => ids.includes(p.id));
+  const withOrders = people.filter((p) => p.order_count > 0).length;
+  const one = people.length === 1;
+
+  function confirm() {
+    start(async () => {
+      const res = await bulkDeletePeople(data.companyId, ids);
+      if (res.ok) {
+        toast.success(one ? "Medewerker verwijderd" : "Medewerkers verwijderd");
+        setOpen(false);
+        onDone();
+      } else toast.error(res.error);
+    });
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
+        render={
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            className="text-destructive hover:text-destructive"
+          />
+        }
+      >
+        <Trash2 className="h-4 w-4" /> Verwijderen
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            {one ? "Medewerker verwijderen?" : `${people.length} medewerkers verwijderen?`}
+          </DialogTitle>
+          <DialogDescription>
+            {one ? "Deze medewerker wordt" : "Deze medewerkers worden"} definitief verwijderd en
+            {one ? " kan" : " kunnen"} niet meer inloggen. Dit kan niet ongedaan worden gemaakt.
+          </DialogDescription>
+        </DialogHeader>
+        <ul className="max-h-48 space-y-1 overflow-y-auto rounded-lg border bg-muted/30 px-3 py-2 text-sm">
+          {people.map((p) => (
+            <li key={p.id} className="flex justify-between gap-3">
+              <span className="truncate">{p.full_name || p.email}</span>
+              {p.order_count > 0 ? (
+                <span className="shrink-0 text-muted-foreground">
+                  {p.order_count} {p.order_count === 1 ? "bestelling" : "bestellingen"}
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+        {withOrders ? (
+          <p className="text-sm text-muted-foreground">
+            Bestellingen blijven bewaard in het bestellingenoverzicht, onder de naam en functie van
+            toen.
+          </p>
+        ) : null}
+        <div className="mt-2 flex justify-end gap-2">
+          <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+            Annuleren
+          </Button>
+          <Button type="button" variant="destructive" onClick={confirm} disabled={pending}>
+            {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            Verwijderen
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

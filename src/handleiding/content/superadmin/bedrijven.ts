@@ -242,7 +242,7 @@ export const sops: Sop[] = [
     ],
     resultaat: "Het bedrijf, zijn medewerkers, producten en bestellingen zijn weg. Medewerkers kunnen niet meer inloggen.",
     alsHetMisgaat: [
-      { probleem: "Je wilt de klant alleen tijdelijk stopzetten.", oplossing: "Verwijder niet. Deactiveer de medewerkers in het tabblad Personeel; dan kan niemand inloggen en blijft alles bewaard." },
+      { probleem: "Je wilt de klant alleen tijdelijk stopzetten.", oplossing: "Verwijder het bedrijf niet. Deactiveer de medewerkers in het tabblad Personeel; dan kan niemand inloggen en blijft alles bewaard." },
     ],
     gerelateerd: ["sa-bestellingen-doorzoeken", "sa-bedrijf-personeel"],
     bedoelingen: [

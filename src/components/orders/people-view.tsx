@@ -136,7 +136,13 @@ export function PeopleView({
                     showMoney={showMoney}
                     hasBudget={hasBudget}
                     onToggle={() => setOpen(isOpen ? null : p.id)}
-                    onOrders={() => go({ medewerker: [p.id], weergave: "bestellingen" })}
+                    onOrders={() =>
+                      go(
+                        p.removed
+                          ? { zoek: p.name, weergave: "bestellingen" }
+                          : { medewerker: [p.id], weergave: "bestellingen" },
+                      )
+                    }
                   />
                 );
               })}
@@ -180,7 +186,11 @@ function PersonRows({
         </td>
         <td className="px-3 py-2.5">
           <span className={cn("font-medium", !p.orders && "font-normal")}>{p.name}</span>
-          {p.role_name ? <span className="block text-xs text-muted-foreground">{p.role_name}</span> : null}
+          {p.role_name || p.removed ? (
+            <span className="block text-xs text-muted-foreground">
+              {[p.role_name, p.removed ? "Verwijderd" : null].filter(Boolean).join(" · ")}
+            </span>
+          ) : null}
         </td>
         {data.scope === "admin" ? <td className="px-3 py-2.5">{p.company ?? "—"}</td> : null}
         <td className="px-3 py-2.5 text-right tabular-nums">{p.orders || "–"}</td>
@@ -233,7 +243,7 @@ function PersonRows({
               <button type="button" onClick={onOrders} className="font-medium text-[var(--brand)] hover:underline">
                 Bekijk de {p.orders} {p.orders === 1 ? "bestelling" : "bestellingen"}
               </button>
-              {data.scope === "company" ? (
+              {data.scope === "company" && !p.removed ? (
                 <Link href={`/personeel?persoon=${p.id}`} className="text-muted-foreground hover:text-foreground hover:underline">
                   Open op Personeel
                 </Link>

@@ -240,17 +240,13 @@ export async function deleteCompanyUser(userId: string): Promise<Result> {
 
   const admin = createAdminClient();
 
-  // Orders keep a hard reference to whoever placed them; removing that user
-  // would destroy order history, so steer towards deactivating instead.
+  // Orders stay: ordered_by becomes empty (on delete set null) and the
+  // name and function were already captured on the order itself.
   const { count } = await admin
     .from("orders")
     .select("id", { count: "exact", head: true })
     .eq("ordered_by", userId);
-  if (count && count > 0)
-    return {
-      ok: false,
-      error: `Deze gebruiker heeft ${count} bestelling${count === 1 ? "" : "en"} geplaatst. Deactiveer de gebruiker in plaats van verwijderen, zodat de bestelgeschiedenis bewaard blijft.`,
-    };
+  const orders = count ?? 0;
 
   const { error } = await admin.auth.admin.deleteUser(userId);
   if (!error)
@@ -260,13 +256,12 @@ export async function deleteCompanyUser(userId: string): Promise<Result> {
       targetType: "user",
       targetId: null,
       action: "verwijderd",
-      summary: `${target.email ?? "Medewerker"} verwijderd.`,
+      summary: `${target.email ?? "Medewerker"} verwijderd${orders ? ` (${orders} bestelling${orders === 1 ? "" : "en"} blijven bewaard)` : ""}.`,
     });
   if (error)
     return {
       ok: false,
-      error:
-        "Verwijderen is niet gelukt omdat er nog gegevens aan deze gebruiker gekoppeld zijn. Deactiveer de gebruiker in plaats daarvan.",
+      error: "Verwijderen is niet gelukt. Probeer het opnieuw of deactiveer de gebruiker.",
     };
 
   refresh(target.company_id);

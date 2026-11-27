@@ -859,6 +859,45 @@ export async function bulkPeople(
   return { ok: true };
 }
 
+/** Remove several people at once. Their orders stay (ordered_by becomes empty). */
+export async function bulkDeletePeople(companyId: string, userIds: string[]): Promise<Result> {
+  const actor = await companyGate(companyId, "users.remove");
+  if (!actor) return DENIED;
+  const ids = userIds.filter((id) => id !== actor.id);
+  if (!ids.length) return { ok: false, error: "Je kunt je eigen account niet verwijderen." };
+  const admin = createAdminClient();
+
+  const { data: people } = await admin
+    .from("profiles")
+    .select("id, email, full_name")
+    .eq("company_id", companyId)
+    .eq("is_superadmin", false)
+    .in("id", ids);
+  const valid = people ?? [];
+  if (!valid.length) return { ok: false, error: "Geen geldige medewerkers geselecteerd." };
+
+  const removed: string[] = [];
+  for (const p of valid) {
+    const { error } = await admin.auth.admin.deleteUser(p.id as string);
+    if (!error) removed.push((p.full_name as string | null) || (p.email as string | null) || "medewerker");
+  }
+  if (removed.length)
+    await logAudit({
+      companyId,
+      actor,
+      targetType: "user",
+      action: "verwijderd",
+      summary: `${removed.length} medewerker(s) verwijderd: ${removed.join(", ")}.`,
+    });
+  refresh(companyId);
+  if (removed.length < valid.length)
+    return {
+      ok: false,
+      error: `${removed.length} van ${valid.length} verwijderd. Probeer de rest opnieuw.`,
+    };
+  return { ok: true };
+}
+
 /* ------------------------------------------------------------------ */
 /* Activiteit                                                          */
 /* ------------------------------------------------------------------ */
